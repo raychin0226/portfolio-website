@@ -275,6 +275,70 @@
   padding: 0 1.5rem 1.5rem;
 }
 
+/* Stacked full-width slide gallery (case-study style) — each image keeps its
+   own exact Figma aspect-ratio via inline style, so nothing is cropped beyond
+   what the Figma export already shows. */
+.cont-project-imgs--stacked > img,
+.cont-project-imgs--stacked .img-row-5 img {
+  width: 100%;
+  object-fit: cover;
+  border-radius: 16px;
+  display: block;
+}
+
+.img-row-5 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.interaction-demo-link {
+  position: relative;
+  display: block;
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.interaction-demo-link img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.interaction-demo-arrow {
+  position: absolute;
+  bottom: 24px;
+  right: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.7rem 1.2rem;
+  border-radius: 30px;
+  background-color: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.interaction-demo-link:hover .interaction-demo-arrow {
+  background-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 767px) {
+  .img-row-5 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 .img-hero img {
   width: 100%;
   aspect-ratio: 1041 / 553;
@@ -310,6 +374,15 @@
   object-fit: cover;
   border-radius: 16px;
   display: block;
+}
+
+/* Contain variant — shows each image's full, uncropped content (letterboxed
+   with the card's own background if its ratio doesn't match the box). */
+.cont-project-imgs--contain .img-hero img,
+.cont-project-imgs--contain .img-row--4 img,
+.cont-project-imgs--contain .img-row--2 img {
+  object-fit: contain;
+  background-color: #f4f4f4;
 }
 
 /* Masonry layout: two small images + wide image stacked on the left, tall image on the right.
@@ -434,4 +507,134 @@
   .img-masonry-tall img {
     aspect-ratio: 503 / 452;
   }
+}
+
+
+/* FEED gallery: original Figma exports, preserved and placed in their design sequence. */
+.feed-gallery {
+  width: 100%;
+  padding: 0 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.feed-gallery img { display: block; max-width: 100%; border-radius: 16px; }
+.feed-gallery__wide { width: 100%; height: auto; }
+.feed-gallery__split { display: grid; grid-template-columns: 405fr 607fr; gap: 28px; align-items: start; }
+.feed-gallery__split--second { grid-template-columns: 377fr 624fr; gap: 40px; }
+.feed-gallery__split img { width: 100%; height: 100%; object-fit: cover; }
+.feed-gallery__thumbs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.feed-gallery__thumbs img { width: 100%; height: auto; }
+@media(max-width: 600px) {
+  .feed-gallery { padding: 0 12px 12px; gap: 12px; }
+  .feed-gallery__split,.feed-gallery__split--second { gap: 8px; }
+  .feed-gallery__thumbs { gap: 5px; }
+  .feed-gallery img { border-radius: 8px; }
+}
+
+/* Local BMW interface walkthrough: original screenshots, click arrows to step through. */
+.bmw-walkthrough{position:relative;width:100%;overflow:hidden;border-radius:16px;background:#101010;color:#fff;outline-offset:3px}
+.bmw-walkthrough__stage{position:relative;aspect-ratio:1042 / 587}
+.bmw-walkthrough__slide{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;visibility:hidden;transition:opacity .3s ease;display:block}
+.bmw-walkthrough__slide.is-active{opacity:1;visibility:visible}
+.bmw-walkthrough__controls{position:absolute;right:18px;bottom:18px;display:flex;gap:12px;align-items:center;padding:7px;border-radius:99px;background:rgba(30,30,30,.72);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(10px)}
+.bmw-walkthrough__arrow{appearance:none;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid #ffffff90;background:#ffffff26;color:#fff;font-size:28px;cursor:pointer;line-height:1}
+.bmw-walkthrough__arrow:hover:not(:disabled){background:#ffffff60}
+.bmw-walkthrough__arrow:focus-visible{outline:3px solid #f99e76;outline-offset:2px}
+.bmw-walkthrough__arrow:disabled{opacity:.3;cursor:not-allowed}
+.bmw-walkthrough__count{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;min-width:52px;text-align:center}
+/* Figma-inspired gallery proportions. No exported originals are modified. */
+.portfolio-figma-gallery{width:100%;padding:0 1.5rem 1.5rem;display:flex;flex-direction:column;gap:18px}
+.portfolio-figma-gallery img{display:block;width:100%;height:100%;object-fit:cover;border-radius:16px}
+.portfolio-figma-gallery .figma-full{height:auto;aspect-ratio:1041/553}
+.figma-grid{display:grid;gap:15px;min-width:0}
+.figma-grid--four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.figma-grid--four img{aspect-ratio:245/219}
+.figma-grid--two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.figma-grid--two img{aspect-ratio:506/452}
+.figma-grid--xrjam-documentation img{aspect-ratio:512/288}
+.portfolio-figma-gallery--forest>a{display:block}
+@media(max-width:650px){.portfolio-figma-gallery{padding:0 12px 12px;gap:10px}.figma-grid{gap:8px}.figma-grid--four{grid-template-columns:repeat(2,minmax(0,1fr))}.bmw-walkthrough__controls{bottom:8px;right:8px;gap:5px;padding:4px}.bmw-walkthrough__arrow{width:32px;height:32px;font-size:21px}.bmw-walkthrough__count{font-size:11px}}
+
+/* Figma-matched 2026 exports: XRJAM and Enchanted Forest galleries. */
+.portfolio-figma-gallery--xrjam img, .portfolio-figma-gallery--forest img{height:auto;object-fit:contain;max-width:100%;}
+.portfolio-figma-gallery--xrjam>.figma-full,.portfolio-figma-gallery--forest>.figma-full{aspect-ratio:auto}
+.figma-grid--xrjam-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.figma-grid--xrjam-pair img{aspect-ratio:506/452}
+.figma-grid--xrjam-screens{grid-template-columns:repeat(2,minmax(0,1fr))}
+.figma-grid--xrjam-screens img{aspect-ratio:512/288}
+.figma-grid--forest-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.figma-grid--forest-three img{aspect-ratio:325/434}
+.figma-grid--forest-mixed{grid-template-columns:430fr 522fr}
+.figma-grid--forest-mixed img{aspect-ratio:auto}
+@media(max-width:650px){.figma-grid--forest-three{grid-template-columns:repeat(3,minmax(0,1fr))}.figma-grid--xrjam-pair,.figma-grid--xrjam-screens{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Study for Change: preserve the original seven Figma exports and their proportions. */
+.study-figma-gallery { gap: 22px; }
+.study-figma-gallery img { display: block; width: 100%; height: auto; border-radius: 16px; object-fit: contain; }
+.study-figma-mosaic { display: grid; grid-template-columns: 581fr 439fr; gap: 20px; align-items: stretch; }
+.study-figma-left { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.study-figma-left img { flex: 0 0 auto; }
+.study-figma-right { height: 100% !important; object-fit: cover !important; min-width: 0; }
+.study-figma-final { background-color: #561b02; object-fit: contain !important; }
+@media (max-width: 600px) {
+ .study-figma-mosaic { gap: 8px; }
+ .study-figma-left { gap: 6px; }
+ .study-figma-gallery { gap: 12px; }
+ .study-figma-gallery img { border-radius: 10px; }
+}
+
+/* Mobile Work page — desktop project cards and images remain unchanged. */
+@media (max-width: 767px) {
+  .work-sidebar { position: relative; width: 100%; height: auto; max-height: none; padding: 15px 16px; gap: 18px; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
+  .work-sidebar-logo { font-size: 18px; white-space: nowrap; flex: 0 0 auto; }
+  .work-sidebar-nav { flex-direction: row; gap: 12px; align-items: center; flex: 0 0 auto; }
+  .sidebar-nav-item { gap: 6px; min-height: 38px; padding: 4px 0; }
+  .sidebar-nav-label { opacity: 1; max-width: none; font-size: 12px; }
+  .sidebar-nav-item--empty { display: none; }
+  .sidebar-nav-item.is-current .sidebar-nav-dot { transform: scale(1.15); }
+  .work-topnav { padding: 14px 16px; display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 12px 20px; }
+  .work-topnav-center { gap: 12px; }
+  .work-topnav .footer-social { gap: 7px; justify-content: center; }
+  .work-topnav .pill-btn { font-size: 15px; }
+  .work-topnav .pill-btn--wide { min-width: 0; }
+  .work-main { margin-left: 0; }
+  .main-wrapper-work { width: 100%; padding: 12px 12px 42px; gap: 36px; }
+  .main-project-wrapper { padding: 22px 0 10px; gap: 22px; margin-bottom: 0; border-radius: 16px; min-width: 0; overflow: hidden; }
+  .cont-project-content { display: grid; grid-template-columns: 1fr; gap: 20px; padding: 0 16px; }
+  .headline-project { font-size: clamp(23px, 6.5vw, 30px); line-height: 1.12; }
+  .content-project-info { gap: 7px; min-width: 0; }
+  .body-copy { font-size: 14px; line-height: 1.55; overflow-wrap: anywhere; }
+  .body-copy.title { font-size: 13px; }
+  .pill-service { white-space: normal; line-height: 1.25; }
+  .cont-project-imgs,.feed-gallery,.portfolio-figma-gallery { padding: 0 10px 10px; gap: 12px; min-width: 0; }
+  .cont-project-imgs img,.portfolio-figma-gallery img { max-width: 100%; }
+  .feed-gallery__split,.feed-gallery__split--second { grid-template-columns: 1fr; gap: 12px; }
+  .feed-gallery__split img { width: 100%; height: auto; object-fit: contain; }
+  .feed-gallery__thumbs { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+  .feed-gallery__thumbs img:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .figma-grid--four,.figma-grid--xrjam-pair,.figma-grid--xrjam-screens,.figma-grid--two { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+  .figma-grid--forest-three { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
+  .figma-grid--forest-mixed { grid-template-columns: 1fr; gap: 10px; }
+  .figma-grid--forest-mixed img { height: auto; object-fit: contain; }
+  .study-figma-mosaic { grid-template-columns: 1fr; gap: 10px; }
+  .study-figma-left { gap: 10px; }
+  .study-figma-right { height: auto !important; object-fit: contain !important; }
+  .bmw-walkthrough__stage { aspect-ratio: 1042/650; }
+  .bmw-walkthrough__controls { right: 8px; bottom: 8px; gap: 8px; }
+  .bmw-walkthrough__arrow { width: 42px; height: 42px; font-size: 22px; }
+  .bmw-walkthrough__count { font-size: 11px; min-width: 44px; }
+}
+@media (max-width: 380px) {
+  .work-topnav { gap: 8px; }
+  .work-topnav .footer-social { gap: 5px; }
+  .work-topnav .pill-btn { padding: 0 10px; }
+}
+@media (max-width: 767px) {
+  /* Keep gallery content visible when jumping between project sections. */
+  .work-topnav { position: relative; top: auto; }
+  .sidebar-nav-item { white-space: nowrap; }
+  .work-sidebar-nav { min-width: max-content; }
+  .work-sidebar { scrollbar-width: thin; }
+  .main-project-wrapper { scroll-margin-top: 12px; }
 }

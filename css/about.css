@@ -1,11 +1,18 @@
 /* Hero */
 .about-hero-section {
   background-color: var(--bg-warm);
+  background-image: url("../images/inbox/meshbg.jpg");
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  min-height: 68vh;
+  display: flex;
+  align-items: center;
   padding: 14vw 7vw 6vw;
 }
 
 .text-headline-about {
-  color: var(--grey);
+  color: #FDBB96;
   font-family: Arial, sans-serif;
   font-weight: 600;
   font-size: 4.5vw;
@@ -238,4 +245,15 @@
     padding-left: 20px;
     padding-right: 20px;
   }
+}
+
+/* About mobile only; the original desktop appearance is unchanged. */
+@media (max-width: 767px) {
+  .about-hero-section { min-height: 62svh; padding: 70px 20px 56px; background-position: 55% center; }
+  .text-headline-about { font-size: clamp(34px, 9vw, 55px); max-width: 100%; letter-spacing: -.045em; line-height: 1.1; overflow-wrap: anywhere; }
+  .text-span-5 { margin-right: 8px; }
+  .about-bio-section { padding-top: 42px; padding-bottom: 54px; }
+  .cont-bio-item { padding: 26px 0; gap: 16px; }
+  .headline-bio { font-size: 27px; }
+  .cont-bio-text .body-copy { font-size: 15px; line-height: 1.7; }
 }

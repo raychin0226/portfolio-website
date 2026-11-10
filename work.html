@@ -9,6 +9,10 @@
   <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.17/dist/lenis.css">
 </head>
 <body>
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-bar"></div>
+    <div class="loader-name">Raymond<span class="logo-dot">·</span>C</div>
+  </div>
   <div class="page-vignette"></div>
 
   <aside class="work-sidebar">
@@ -27,17 +31,9 @@
         <span class="sidebar-nav-dot sidebar-nav-dot--active"></span>
         <span class="sidebar-nav-label">Enchanted Forest</span>
       </a>
-      <a href="#petrosains-ai" class="sidebar-nav-item sidebar-nav-item--active" data-project="petrosains-ai">
-        <span class="sidebar-nav-dot sidebar-nav-dot--active"></span>
-        <span class="sidebar-nav-label">AI Kiosk — Petrosains</span>
-      </a>
       <a href="#study-for-change" class="sidebar-nav-item sidebar-nav-item--active" data-project="study-for-change">
         <span class="sidebar-nav-dot sidebar-nav-dot--active"></span>
         <span class="sidebar-nav-label">Study for Change</span>
-      </a>
-      <a href="#battlebot" class="sidebar-nav-item sidebar-nav-item--active" data-project="battlebot">
-        <span class="sidebar-nav-dot sidebar-nav-dot--active"></span>
-        <span class="sidebar-nav-label">BattleBot</span>
       </a>
       <a href="#xrjam" class="sidebar-nav-item sidebar-nav-item--active" data-project="xrjam">
         <span class="sidebar-nav-dot sidebar-nav-dot--active"></span>
@@ -57,7 +53,7 @@
       </nav>
 
       <div class="footer-social">
-        <a href="mailto:raymondchin04@gmail.com" class="pill-btn pill-btn--wide">Email</a>
+        <a href="mailto:raymondchin04@gmail.com" aria-label="Email Raymond at raymondchin04@gmail.com" title="Open email app to contact Raymond" class="pill-btn pill-btn--wide">Email</a>
         <a href="https://www.linkedin.com/in/raymond-c0226" target="_blank" rel="noopener" class="icon-btn">
           <img src="images/linkedin.svg" alt="LinkedIn">
         </a>
@@ -101,26 +97,29 @@
         </div>
       </div>
 
-      <div class="cont-project-imgs">
-        <div class="img-hero">
-          <img src="images/work/feed/intro-hero.png" alt="FEED intro — Hey, I'm Nom">
+      <!-- FEED: image order and grouping follow the exported Figma design (node 1:149). -->
+      <div class="feed-gallery">
+        <img class="feed-gallery__wide" src="images/work/feed/01-hero.png" alt="FEED project hero" loading="lazy">
+        <img class="feed-gallery__wide" src="images/work/feed/02-banner.png" alt="FEED banner" loading="lazy">
+        <img class="feed-gallery__wide" src="images/work/feed/03-overview.png" alt="FEED overview" loading="lazy">
+        <div class="feed-gallery__split">
+          <img src="images/work/feed/04-image.png" alt="FEED process visual 1" loading="lazy">
+          <img src="images/work/feed/05-image.png" alt="FEED process visual 2" loading="lazy">
         </div>
-
-        <div class="img-row img-row--4">
-          <img src="images/work/feed/problem-statement.png" alt="Problem statement: making short-form video creation more approachable">
-          <img src="images/work/feed/star-selection.png" alt="In-game star selection screen">
-          <img src="images/work/feed/lesson-select.png" alt="In-game lesson selection screen">
-          <img src="images/work/feed/rating-screen.png" alt="Rate your experience screen">
+        <div class="feed-gallery__split feed-gallery__split--second">
+          <img src="images/work/feed/06-image.png" alt="FEED process visual 3" loading="lazy">
+          <img src="images/work/feed/07-image.png" alt="FEED process visual 4" loading="lazy">
         </div>
-
-        <div class="img-row img-row--2">
-          <img src="images/work/feed/build-process.png" alt="Raw and finished arcade cabinet build">
-          <img src="images/work/feed/generating-screen.png" alt="AI story generation in progress screen">
+        <img class="feed-gallery__wide" src="images/work/feed/08-image.png" alt="FEED gallery overview" loading="lazy">
+        <div class="feed-gallery__thumbs">
+          <img src="images/work/feed/09-image.png" alt="FEED gallery thumbnail 1" loading="lazy">
+          <img src="images/work/feed/10-image.png" alt="FEED gallery thumbnail 2" loading="lazy">
+          <img src="images/work/feed/11-image.png" alt="FEED gallery thumbnail 3" loading="lazy">
+          <img src="images/work/feed/12-image.png" alt="FEED gallery thumbnail 4" loading="lazy">
+          <img src="images/work/feed/13-image.png" alt="FEED gallery thumbnail 5" loading="lazy">
         </div>
-
-        <div class="img-hero">
-          <img src="images/work/feed/final-product.png" alt="Finished FEED arcade cabinet">
-        </div>
+        <img class="feed-gallery__wide" src="images/work/feed/14-image.png" alt="FEED project final showcase" loading="lazy">
+        <img class="feed-gallery__wide" src="images/work/feed/15-final.png" alt="FEED final project image" loading="lazy">
       </div>
     </article>
 
@@ -152,26 +151,45 @@
         </div>
       </div>
 
-      <div class="cont-project-imgs">
-        <div class="img-hero">
-          <img src="images/work/bmw/turntable-hero.png" alt="BMW M8 model on the physical rotating turntable">
+      <div class="cont-project-imgs cont-project-imgs--stacked">
+        <img src="images/work/bmw/hero.png" alt="BMW Group x QUT Design Academy intro collage" style="aspect-ratio: 1041 / 553;">
+
+        <div class="bmw-walkthrough" role="region" aria-label="BMW interface screen walkthrough" tabindex="0">
+          <div class="bmw-walkthrough__stage">
+            <img class="bmw-walkthrough__slide is-active" src="images/work/bmw/interaction-demo.png" alt="Start — align the logo" loading="lazy">
+            <img class="bmw-walkthrough__slide" src="images/work/bmw/mode-design.png" alt="Choose Design mode" loading="lazy" aria-hidden="true">
+            <img class="bmw-walkthrough__slide" src="images/work/bmw/design-customization.png" alt="Explore Design customisation" loading="lazy" aria-hidden="true">
+            <img class="bmw-walkthrough__slide" src="images/work/bmw/exterior-customization.png" alt="Explore exterior details" loading="lazy" aria-hidden="true">
+            <img class="bmw-walkthrough__slide" src="images/work/bmw/interior-detail.png" alt="Explore interior details" loading="lazy" aria-hidden="true">
+            <img class="bmw-walkthrough__slide" src="images/work/bmw/mode-performance.png" alt="Choose Performance mode" loading="lazy" aria-hidden="true">
+            <img class="bmw-walkthrough__slide" src="images/work/bmw/mode-engineering.png" alt="Choose Engineering mode" loading="lazy" aria-hidden="true">
+            <img class="bmw-walkthrough__slide" src="images/work/bmw/engineering-xray.png" alt="Explore the engineering view" loading="lazy" aria-hidden="true">
+          </div>
+          <div class="bmw-walkthrough__controls">
+            <button class="bmw-walkthrough__arrow" type="button" data-direction="-1" aria-label="Previous BMW interface screen" disabled>←</button>
+            <span class="bmw-walkthrough__count" aria-live="polite">01 / 08</span>
+            <button class="bmw-walkthrough__arrow" type="button" data-direction="1" aria-label="Next BMW interface screen">→</button>
+          </div>
         </div>
 
-        <div class="img-row img-row--4">
-          <img src="images/work/bmw/mode-design.png" alt="Design mode selection screen">
-          <img src="images/work/bmw/mode-performance.png" alt="Performance mode selection screen">
-          <img src="images/work/bmw/mode-engineering.png" alt="Engineering mode selection screen">
-          <img src="images/work/bmw/interior-detail.png" alt="Interior detail hotspots in Design mode">
+        <div class="img-row-5">
+          <img src="images/work/bmw/process-1.png" alt="Process photo 1" style="aspect-ratio: 194 / 109;">
+          <img src="images/work/bmw/process-2.png" alt="Process photo 2" style="aspect-ratio: 194 / 109;">
+          <img src="images/work/bmw/process-3.png" alt="Process photo 3" style="aspect-ratio: 194 / 109;">
+          <img src="images/work/bmw/process-4.png" alt="Process photo 4" style="aspect-ratio: 194 / 109;">
+          <img src="images/work/bmw/process-5.png" alt="Process photo 5" style="aspect-ratio: 194 / 109;">
         </div>
 
-        <div class="img-row img-row--2">
-          <img src="images/work/bmw/engineering-xray.png" alt="Engineering mode X-ray view with live telemetry">
-          <img src="images/work/bmw/design-customization.png" alt="Design mode exterior customization view">
-        </div>
-
-        <div class="img-hero">
-          <img src="images/work/bmw/exterior-customization.png" alt="Exterior customization interface with color and material options">
-        </div>
+        <img src="images/work/bmw/moodboard.png" alt="Interaction and UI details moodboard" style="aspect-ratio: 1042 / 587;">
+        <img src="images/work/bmw/slide-experience-to-life.png" alt="User journey overview — bringing the experience to life" style="aspect-ratio: 1038 / 584;">
+        <img src="images/work/bmw/slide-colour-type.png" alt="Defined through colour and type" style="aspect-ratio: 1038 / 584;">
+        <img src="images/work/bmw/slide-hardware.png" alt="Built on reliable hardware" style="aspect-ratio: 1036.444 / 583;">
+        <img src="images/work/bmw/slide-research-gap.png" alt="The research revealed a gap" style="aspect-ratio: 1040 / 585;">
+        <img src="images/work/bmw/slide-layout-motion.png" alt="Refined through layout and motion" style="aspect-ratio: 1042 / 586;">
+        <img src="images/work/bmw/slide-ucd-principles.png" alt="Grounded in UCD principles" style="aspect-ratio: 1040 / 585;">
+        <img src="images/work/bmw/slide-active-learning.png" alt="Deepening into active learning" style="aspect-ratio: 1035 / 582;">
+        <img src="images/work/bmw/slide-journey-touch.png" alt="The journey begins with touch" style="aspect-ratio: 1028 / 578;">
+        <img src="images/work/bmw/final-tablet.png" alt="Final tablet and physical model interaction" style="aspect-ratio: 1012 / 556;">
       </div>
     </article>
 
@@ -204,72 +222,30 @@
         </div>
       </div>
 
-      <div class="cont-project-imgs">
-        <div class="img-hero">
-          <img src="images/work/enchanted-forest/sign-hero.jpeg" alt="Enchanted Forest entrance sign at Monkey Canopy Malaysia">
-        </div>
-
-        <div class="img-row img-row--4">
-          <img src="images/work/enchanted-forest/lanterns.png" alt="Kinetic lantern lighting installation">
-          <img src="images/work/enchanted-forest/projection-screen.png" alt="Interactive forest projection screen">
-          <img src="images/work/enchanted-forest/light-floor.png" alt="Visitors on the interactive light-up floor">
-          <img src="images/work/enchanted-forest/beaded-curtain.png" alt="Visitor exploring the sparkling beaded curtain room">
-        </div>
-
-        <div class="img-row img-row--2">
-          <img src="images/work/enchanted-forest/lanterns.png" alt="Kinetic lantern installation, wide view">
-          <img src="images/work/enchanted-forest/light-floor.png" alt="Interactive light-up floor, wide view">
-        </div>
-
-        <div class="img-hero">
-          <a href="https://monkeyscanopy.com/best-amusement-parks-in-malaysia/enchanted-forest/" target="_blank" rel="noopener">
-            <img src="images/work/enchanted-forest/monkeys-canopy-site.png" alt="Monkeys Canopy official website — Enchanted Forest page">
-          </a>
-        </div>
-      </div>
-    </article>
-
-    <article id="petrosains-ai" class="main-project-wrapper">
-      <div class="cont-project-content">
-        <div class="content-project-info first">
-          <h3 class="headline-project">AI Kiosk<br>Petrosains</h3>
-          <div class="pill-year">2025</div>
-        </div>
-
-        <div class="content-project-info">
-          <p class="body-copy title">Challenge:</p>
-          <p class="body-copy black">Deliver two AI-driven interactive kiosks for a family/children-focused exhibition at Petrosains within a tight production timeline, while managing a live dependency on stable internet connectivity for real-time AI generation.</p>
-        </div>
-
-        <div class="content-project-info">
-          <p class="body-copy title">Services:</p>
-          <div class="pill-services-cont">
-            <div class="pill-service">Project Management</div>
-            <div class="pill-service">Stakeholder Coordination</div>
-            <div class="pill-service">AI Product Testing</div>
-            <div class="pill-service">On-Site Technical Troubleshooting</div>
-          </div>
-        </div>
-
-        <div class="content-project-info">
-          <p class="body-copy title">Role:</p>
-          <p class="body-copy black">Served as main Project Manager for the exhibition, coordinating between the technical development team and client-facing stakeholders to keep delivery on schedule. Led structured testing cycles across both kiosks — an AI storytelling kiosk generating personalized storybooks from kids' character/theme selections, and a conversational "Ask Einstein" kiosk answering physics questions in real time. When exhibition-day Wi-Fi instability threatened both AI-dependent experiences, made the on-the-spot call to switch to mobile hotspot connectivity, keeping both kiosks running live for the public.</p>
-        </div>
-      </div>
-
-      <div class="cont-project-imgs">
-        <div class="img-hero">
-          <img src="images/work/petrosains/booth-overview.png" alt="Petrosains AI kiosk exhibition booth overview">
-        </div>
-
-        <div class="img-row img-row--2">
-          <img src="images/work/petrosains/storytelling-kiosk.png" alt="Child using the AI storytelling kiosk">
-          <img src="images/work/petrosains/einstein-kiosk.png" alt="Child asking the Ask Einstein AI kiosk a question">
-        </div>
-
-        <div class="img-hero">
-          <img src="images/work/petrosains/storybook-result.png" alt="AI-generated personalized storybook result">
-        </div>
+            <div class="portfolio-figma-gallery portfolio-figma-gallery--forest">
+        <img src="images/work/enchanted-forest/01-hero.png" alt="Enchanted Forest hero image" loading="lazy">
+        <div class="figma-grid figma-grid--four">
+          <img src="images/work/enchanted-forest/02-image.png" alt="Enchanted Forest overview image 2" loading="lazy">
+          <img src="images/work/enchanted-forest/03-image.png" alt="Enchanted Forest overview image 3" loading="lazy">
+          <img src="images/work/enchanted-forest/04-image.png" alt="Enchanted Forest overview image 4" loading="lazy">
+          <img src="images/work/enchanted-forest/05-image.png" alt="Enchanted Forest overview image 5" loading="lazy">
+</div>
+        <div class="figma-grid figma-grid--forest-three">
+          <img src="images/work/enchanted-forest/06-image.png" alt="Enchanted Forest portrait image 6" loading="lazy">
+          <img src="images/work/enchanted-forest/07-image.png" alt="Enchanted Forest portrait image 7" loading="lazy">
+          <img src="images/work/enchanted-forest/08-image.png" alt="Enchanted Forest portrait image 8" loading="lazy">
+</div>
+        <img src="images/work/enchanted-forest/09-image.png" alt="Enchanted Forest panoramic documentation" loading="lazy">
+        <div class="figma-grid figma-grid--forest-mixed">
+          <img src="images/work/enchanted-forest/10-image.png" alt="Enchanted Forest detail 10" loading="lazy">
+          <img src="images/work/enchanted-forest/11-image.png" alt="Enchanted Forest detail 11" loading="lazy">
+</div>
+        <div class="figma-grid figma-grid--forest-three">
+          <img src="images/work/enchanted-forest/12-image.png" alt="Enchanted Forest photo 12" loading="lazy">
+          <img src="images/work/enchanted-forest/13-image.png" alt="Enchanted Forest photo 13" loading="lazy">
+          <img src="images/work/enchanted-forest/14-image.png" alt="Enchanted Forest photo 14" loading="lazy">
+</div>
+        <img src="images/work/enchanted-forest/15-image.png" alt="Enchanted Forest final image" loading="lazy">
       </div>
     </article>
 
@@ -301,85 +277,20 @@
         </div>
       </div>
 
-      <div class="cont-project-imgs">
-        <div class="img-hero">
-          <img src="images/work/study-for-change/hero-top.jpeg" alt="Study for Change team with Glucocuff Monitor poster">
-        </div>
-
-        <div class="img-masonry">
-          <div class="img-masonry-left">
-            <div class="img-masonry-top">
-              <img src="images/work/study-for-change/supertrees-small.jpeg" alt="Team at Gardens by the Bay">
-              <img src="images/work/study-for-change/rooftop-group.jpeg" alt="Rooftop group photo">
-            </div>
-            <div class="img-masonry-wide">
-              <img src="images/work/study-for-change/poster-solo.jpeg" alt="Presenting the Glucocuff Monitor poster">
-            </div>
+      <div class="cont-project-imgs study-figma-gallery">
+        <img class="study-figma-full" src="images/work/study-for-change/01-image.png" alt="Study for Change — project hero" loading="lazy">
+        <div class="study-figma-mosaic">
+          <div class="study-figma-left">
+            <img src="images/work/study-for-change/02-image.png" alt="Study for Change — project image 02" loading="lazy">
+            <img src="images/work/study-for-change/03-image.png" alt="Study for Change — project image 03" loading="lazy">
           </div>
-          <div class="img-masonry-tall">
-            <img src="images/work/study-for-change/glucocuff-app.png" alt="Glucocuff companion app concept">
-          </div>
+          <img class="study-figma-right" src="images/work/study-for-change/04-image.png" alt="Study for Change — project image 04" loading="lazy">
         </div>
-
-        <div class="img-hero">
-          <img src="images/work/study-for-change/supertrees-wide.jpeg" alt="Team celebrating at Gardens by the Bay">
-        </div>
+        <img class="study-figma-full" src="images/work/study-for-change/05-image.png" alt="Study for Change — project image 05" loading="lazy">
+        <img class="study-figma-full" src="images/work/study-for-change/06-image.png" alt="Study for Change — project image 06" loading="lazy">
+        <img class="study-figma-full study-figma-final" src="images/work/study-for-change/07-image.png" alt="Study for Change — project finale" loading="lazy">
       </div>
-    </article>
-
-    <article id="battlebot" class="main-project-wrapper">
-      <div class="cont-project-content">
-        <div class="content-project-info first">
-          <h3 class="headline-project">Combat Robotics Tournament<br>Battlebot Design &amp; Build</h3>
-          <div class="pill-year">2024</div>
-        </div>
-
-        <div class="content-project-info">
-          <p class="body-copy title">Challenge:</p>
-          <p class="body-copy black">Design, build, and program a competition-ready battlebot within a 1-month "Design to Battle" program, meeting strict weight constraints while ensuring it could withstand live combat.</p>
-        </div>
-
-        <div class="content-project-info">
-          <p class="body-copy title">Services:</p>
-          <div class="pill-services-cont">
-            <div class="pill-service">Team Leadership</div>
-            <div class="pill-service">3D Modeling (3ds Max)</div>
-            <div class="pill-service">Embedded Programming (C++/Arduino)</div>
-            <div class="pill-service">Rapid Prototyping</div>
-          </div>
-        </div>
-
-        <div class="content-project-info">
-          <p class="body-copy title">Role:</p>
-          <p class="body-copy black">Led the team through a one-month robot design program, modeled and 3D printed the battlebot's chassis in Autodesk 3ds Max, and programmed responsive combat controls in C++ for Arduino while keeping the build within competition weight limits. Won Best Battlebot Design; after an early tournament exit, led a post-battle analysis of material stress points to inform future iterations.</p>
-        </div>
-      </div>
-
-      <div class="cont-project-imgs">
-        <div class="img-hero">
-          <img src="images/work/betterbot/bot-hero.jpeg" alt="Holding the finished LEMON battlebot">
-        </div>
-
-        <div class="img-masonry">
-          <div class="img-masonry-tall">
-            <img src="images/work/betterbot/bot-detail.jpeg" alt="Close-up of the finished battlebot">
-          </div>
-          <div class="img-masonry-left">
-            <div class="img-masonry-top">
-              <img src="images/work/betterbot/slicer-chassis.png" alt="Slicer preview of the chassis parts">
-              <img src="images/work/betterbot/slicer-wheel.png" alt="Slicer preview of a wheel component">
-            </div>
-            <div class="img-masonry-wide">
-              <img src="images/work/betterbot/competition-arena.jpeg" alt="Battlebot competition arena">
-            </div>
-          </div>
-        </div>
-
-        <div class="img-hero">
-          <img src="images/work/betterbot/cad-model.png" alt="3D CAD model of the battlebot chassis">
-        </div>
-      </div>
-    </article>
+</article>
 
     <article id="xrjam" class="main-project-wrapper">
       <div class="cont-project-content">
@@ -409,26 +320,31 @@
         </div>
       </div>
 
-      <div class="cont-project-imgs">
-        <div class="img-hero">
-          <img src="images/work/xrgem/vr-demo-hero.jpeg" alt="Demonstrating the VR cooking game to judges">
-        </div>
-
-        <div class="img-row img-row--4">
-          <img src="images/work/xrgem/ingredients.png" alt="In-game ingredient selection">
-          <img src="images/work/xrgem/pizza-assembly.png" alt="In-game pizza assembly">
-          <img src="images/work/xrgem/baking.png" alt="In-game baking step">
-          <img src="images/work/xrgem/best-pizza-kid.png" alt="Best Pizza Kid results screen">
-        </div>
-
-        <div class="img-row img-row--2">
-          <img src="images/work/xrgem/pitch-presentation.jpeg" alt="Pitching the concept to the panel">
-          <img src="images/work/xrgem/awards-group.jpeg" alt="Team at the XRJAM awards ceremony">
-        </div>
-
-        <div class="img-hero">
-          <img src="images/work/xrgem/team-testing.jpeg" alt="Team testing the build together">
-        </div>
+            <div class="portfolio-figma-gallery portfolio-figma-gallery--xrjam">
+        <img src="images/work/xrgem/01-hero.png" alt="XRJAM hero" loading="lazy">
+        <div class="figma-grid figma-grid--four">
+          <img src="images/work/xrgem/02-overview.png" alt="XRJAM overview 1" loading="lazy">
+          <img src="images/work/xrgem/03-overview.png" alt="XRJAM overview 2" loading="lazy">
+          <img src="images/work/xrgem/04-overview.png" alt="XRJAM overview 3" loading="lazy">
+          <img src="images/work/xrgem/05-overview.png" alt="XRJAM overview 4" loading="lazy">
+</div>
+        <div class="figma-grid figma-grid--xrjam-pair">
+          <img src="images/work/xrgem/06-image.png" alt="XRJAM documentation 6" loading="lazy">
+          <img src="images/work/xrgem/07-image.png" alt="XRJAM documentation 7" loading="lazy">
+</div>
+        <div class="figma-grid figma-grid--xrjam-screens">
+          <img src="images/work/xrgem/08-image.png" alt="XRJAM screen 8" loading="lazy">
+          <img src="images/work/xrgem/09-image.png" alt="XRJAM screen 9" loading="lazy">
+</div>
+        <div class="figma-grid figma-grid--xrjam-screens">
+          <img src="images/work/xrgem/10-image.png" alt="XRJAM screen 10" loading="lazy">
+          <img src="images/work/xrgem/11-image.png" alt="XRJAM screen 11" loading="lazy">
+</div>
+        <div class="figma-grid figma-grid--xrjam-screens">
+          <img src="images/work/xrgem/12-image.png" alt="XRJAM screen 12" loading="lazy">
+          <img src="images/work/xrgem/13-image.png" alt="XRJAM screen 13" loading="lazy">
+</div>
+        <img src="images/work/xrgem/14-final.png" alt="XRJAM final project image" loading="lazy">
       </div>
     </article>
 

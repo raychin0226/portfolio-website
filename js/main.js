@@ -74,6 +74,28 @@ if (typeof Lenis !== 'undefined' && !window.matchMedia('(prefers-reduced-motion:
   requestAnimationFrame(raf);
 }
 
+// Work page mobile menu: the hamburger button shows/hides the project list and
+// the About/Work/Email/social links together (both collapse under the same
+// toggle). Only present on work.html, so this is a no-op elsewhere.
+(function initWorkMobileMenu() {
+  const toggle = document.querySelector('.work-menu-toggle');
+  if (!toggle) return;
+
+  const close = () => {
+    document.body.classList.remove('is-menu-open');
+    toggle.setAttribute('aria-expanded', 'false');
+  };
+
+  toggle.addEventListener('click', () => {
+    const isOpen = document.body.classList.toggle('is-menu-open');
+    toggle.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  document.querySelectorAll('.work-sidebar-nav a, .work-topnav a').forEach((link) => {
+    link.addEventListener('click', close);
+  });
+})();
+
 // Work page: expand the sidebar dot/label for whichever project is currently in view.
 // Uses scroll-position comparison (not IntersectionObserver rootMargin, which proved
 // unreliable with large percentage margins) — whichever section's top is closest to

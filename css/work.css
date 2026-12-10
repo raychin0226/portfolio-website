@@ -694,26 +694,78 @@
  .study-figma-gallery img { border-radius: 10px; }
 }
 
-/* Mobile Work page — desktop project cards and images remain unchanged. */
+/* Hamburger button — only shown on mobile (see breakpoint below). Three bars
+   that cross into an X via rotation/opacity when body.is-menu-open is set. */
+.work-menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.work-menu-toggle span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background-color: #1a1a1a;
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+body.is-menu-open .work-menu-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+body.is-menu-open .work-menu-toggle span:nth-child(2) { opacity: 0; }
+body.is-menu-open .work-menu-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile Work page — desktop project cards and images remain unchanged.
+   The project list and the About/Work/Email/social links both collapse
+   behind the hamburger toggle, leaving just the logo + toggle visible. */
 @media (max-width: 767px) {
-  .work-sidebar { position: relative; width: 100%; height: auto; max-height: none; padding: 15px 16px; gap: 18px; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
-  .work-sidebar-logo { font-size: 18px; white-space: nowrap; flex: 0 0 auto; }
-  .work-sidebar-nav { flex-direction: row; gap: 12px; align-items: center; flex: 0 0 auto; }
-  .sidebar-nav-item { gap: 6px; min-height: 38px; padding: 4px 0; }
-  .sidebar-nav-label { opacity: 1; max-width: none; font-size: 12px; }
+  .work-sidebar { position: relative; width: 100%; height: auto; max-height: none; flex-flow: row wrap; align-items: center; justify-content: space-between; padding: 15px 16px; gap: 12px; overflow: visible; }
+  .work-sidebar-logo { font-size: 18px; white-space: nowrap; }
+  .work-menu-toggle { display: flex; }
+
+  .work-sidebar-nav {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    width: 100%;
+    order: 3;
+    margin-top: 4px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+  }
+  body.is-menu-open .work-sidebar-nav { display: flex; }
+  .sidebar-nav-item { gap: 10px; min-height: 44px; padding: 4px 0; }
+  .sidebar-nav-label { opacity: 1; max-width: none; font-size: 14px; }
   .sidebar-nav-item--empty { display: none; }
   .sidebar-nav-item.is-current .sidebar-nav-dot { transform: scale(1.15); }
-  .work-topnav { padding: 14px 16px; display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 12px 20px; }
+
+  .work-topnav { display: none; position: relative; top: auto; padding: 14px 16px; align-items: center; flex-wrap: wrap; justify-content: center; gap: 12px 20px; }
+  body.is-menu-open .work-topnav { display: flex; }
   .work-topnav-center { gap: 12px; }
   .work-topnav .footer-social { gap: 7px; justify-content: center; }
   .work-topnav .pill-btn { font-size: 15px; }
   .work-topnav .pill-btn--wide { min-width: 0; }
+
   .work-main { margin-left: 0; }
   .main-wrapper-work { width: 100%; padding: 12px 12px 42px; gap: 36px; }
-  .main-project-wrapper { padding: 22px 0 10px; gap: 22px; margin-bottom: 0; border-radius: 16px; min-width: 0; overflow: hidden; }
-  .cont-project-content { display: grid; grid-template-columns: 1fr; gap: 20px; padding: 0 16px; }
+  .main-project-wrapper { padding: 22px 0 10px; gap: 22px; margin-bottom: 0; border-radius: 16px; min-width: 0; overflow: hidden; scroll-margin-top: 12px; }
+
+  /* Center the title, labels and body copy — left alignment only reads well
+     on the wide desktop layout. */
+  .cont-project-content { display: grid; grid-template-columns: 1fr; gap: 20px; padding: 0 16px; justify-items: center; }
+  .content-project-info { gap: 7px; min-width: 0; align-items: center; text-align: center; }
+  .pill-services-cont { justify-content: center; }
   .headline-project { font-size: clamp(23px, 6.5vw, 30px); line-height: 1.12; }
-  .content-project-info { gap: 7px; min-width: 0; }
   .body-copy { font-size: 14px; line-height: 1.55; overflow-wrap: anywhere; }
   .body-copy.title { font-size: 13px; }
   .pill-service { white-space: normal; line-height: 1.25; }
@@ -736,15 +788,6 @@
   .bmw-walkthrough__count { font-size: 11px; min-width: 44px; }
 }
 @media (max-width: 380px) {
-  .work-topnav { gap: 8px; }
   .work-topnav .footer-social { gap: 5px; }
   .work-topnav .pill-btn { padding: 0 10px; }
-}
-@media (max-width: 767px) {
-  /* Keep gallery content visible when jumping between project sections. */
-  .work-topnav { position: relative; top: auto; }
-  .sidebar-nav-item { white-space: nowrap; }
-  .work-sidebar-nav { min-width: max-content; }
-  .work-sidebar { scrollbar-width: thin; }
-  .main-project-wrapper { scroll-margin-top: 12px; }
 }

@@ -582,6 +582,7 @@
   line-height: 90%;
   margin: 0;
   text-align: center;
+  white-space: nowrap;
 }
 
 .name-footer .logo-dot {
@@ -754,7 +755,7 @@
   .main-wrapper-footer { gap: 32px; }
   .footer-top-row,.footer-bottom-row { gap: 22px; }
   .footer-bottom-row { padding-top: 18px; }
-  .name-footer { font-size: clamp(58px, 17vw, 112px); }
+  .name-footer { font-size: clamp(44px, 15vw, 100px); }
   .body-footer.big { font-size: 13px; line-height: 1.45; }
 }
 @media (max-width: 385px) {

@@ -12,7 +12,7 @@
 }
 
 .text-headline-about {
-  color: #FDBB96;
+  color: #fff;
   font-family: Arial, sans-serif;
   font-weight: 600;
   font-size: 4.5vw;
@@ -23,7 +23,7 @@
 }
 
 .text-span-5 {
-  color: var(--orange2);
+  color: #fff;
   margin-right: 1vw;
 }
 

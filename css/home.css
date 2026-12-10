@@ -89,7 +89,7 @@
 }
 
 .heading-home {
-  color: #FDBB96;
+  color: #fff;
   font-family: Arial, sans-serif;
   font-weight: 600;
   font-size: 6vw;
@@ -585,12 +585,12 @@
 }
 
 .name-footer .logo-dot {
-  color: #e30613;
+  color: #fff;
 }
 
 .footer-bottom-row {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   border-top: 1px solid rgba(150, 144, 140, 0.2);
   padding-top: 1.5vw;
 }
@@ -652,6 +652,10 @@
   .footer-bottom-row {
     flex-direction: column;
     gap: 2vw;
+  }
+
+  .footer-bottom-row {
+    align-items: center;
   }
 
   .wrapper-column.right {

@@ -11,26 +11,27 @@
 <body>
   <div class="page-loader" id="pageLoader">
     <div class="loader-bar"></div>
-    <div class="loader-name">Raymond<span class="logo-dot">·</span>C</div>
+    <div class="loader-name">Raymond<span class="logo-dot"></span>C</div>
   </div>
   <div class="page-vignette"></div>
 
   <aside class="work-sidebar">
-    <a href="index.html" class="work-sidebar-logo">Raymond<span class="logo-dot">·</span>C</a>
+    <a href="index.html" class="work-sidebar-logo">Raymond<span class="logo-dot"></span>C</a>
 
     <nav class="work-sidebar-nav">
-      <a href="#feed" class="sidebar-nav-item sidebar-nav-item--active" data-project="feed">
-        <span class="sidebar-nav-dot sidebar-nav-dot--active"></span>
-        <span class="sidebar-nav-label">FEED</span>
-      </a>
       <a href="#bmw-m8" class="sidebar-nav-item sidebar-nav-item--active" data-project="bmw-m8">
         <span class="sidebar-nav-dot sidebar-nav-dot--active"></span>
         <span class="sidebar-nav-label">BMW M8 AR</span>
+      </a>
+      <a href="#feed" class="sidebar-nav-item sidebar-nav-item--active" data-project="feed">
+        <span class="sidebar-nav-dot sidebar-nav-dot--active"></span>
+        <span class="sidebar-nav-label">FEED</span>
       </a>
       <a href="#enchanted-forest" class="sidebar-nav-item sidebar-nav-item--active" data-project="enchanted-forest">
         <span class="sidebar-nav-dot sidebar-nav-dot--active"></span>
         <span class="sidebar-nav-label">Enchanted Forest</span>
       </a>
+      <!-- Hidden for now — not currently showcased, keep markup for easy restore:
       <a href="#study-for-change" class="sidebar-nav-item sidebar-nav-item--active" data-project="study-for-change">
         <span class="sidebar-nav-dot sidebar-nav-dot--active"></span>
         <span class="sidebar-nav-label">Study for Change</span>
@@ -39,6 +40,7 @@
         <span class="sidebar-nav-dot sidebar-nav-dot--active"></span>
         <span class="sidebar-nav-label">XRJAM</span>
       </a>
+      -->
       <!-- More projects will appear here as they're added -->
       <span class="sidebar-nav-item sidebar-nav-item--empty"><span class="sidebar-nav-dot"></span></span>
       <span class="sidebar-nav-item sidebar-nav-item--empty"><span class="sidebar-nav-dot"></span></span>
@@ -67,6 +69,124 @@
     </header>
 
     <main class="main-wrapper-work">
+
+    <article id="bmw-m8" class="main-project-wrapper">
+      <div class="cont-project-content">
+        <div class="content-project-info first">
+          <h3 class="headline-project">BMW M8 AR Teaching Tool<br>Spatial Education Interaction</h3>
+          <div class="pill-year">2026</div>
+          <div class="pill-internship">Internship</div>
+        </div>
+
+        <div class="content-project-info">
+          <p class="body-copy title">Challenge:</p>
+          <p class="body-copy black">Design an engaging, non-expert-friendly way for the public to learn about the BMW M8 through a spatial, interactive installation, as part of a semester-long BMW Group x QT Design Academy integrated learning program.</p>
+        </div>
+
+        <div class="content-project-info">
+          <p class="body-copy title">Services:</p>
+          <div class="pill-services-cont">
+            <div class="pill-service">Spatial Interaction Design</div>
+            <div class="pill-service">AR/UX Design (Figma)</div>
+            <div class="pill-service">Concept Development</div>
+            <div class="pill-service">Industrial Design</div>
+          </div>
+        </div>
+
+        <div class="content-project-info">
+          <p class="body-copy title">Role:</p>
+          <p class="body-copy black">Designed a tabletop AR installation pairing a physical 3D model on a rotating wheel with a synced tablet interface, letting users spin the car to explore it from any angle. Designed three interactive modes in Figma — Design (materials, surface, color language), Performance (live airflow simulation with adjustable aero components), and Engineering (X-ray view of the M8's S63 twin-turbo engine) — translating complex automotive engineering into an approachable, hands-on learning experience for non-expert audiences.</p>
+        </div>
+      </div>
+
+      <div class="cont-project-imgs cont-project-imgs--stacked">
+        <img src="images/work/bmw/hero.png" alt="BMW Group x QUT Design Academy intro" style="aspect-ratio: 1041 / 553;">
+
+        <div class="bmw-walkthrough" role="region" aria-label="M-KINETIC case study walkthrough" tabindex="0">
+          <div class="bmw-walkthrough__stage">
+            <img class="bmw-walkthrough__slide is-active" src="images/work/bmw/walkthrough-2/001.png" alt="M-KINETIC — where physical touch meets digital intelligence" loading="lazy">
+            <img class="bmw-walkthrough__slide" src="images/work/bmw/walkthrough-2/002.png" alt="Collage of the M-KINETIC interface across all three modes" loading="lazy" aria-hidden="true">
+            <img class="bmw-walkthrough__slide" src="images/work/bmw/walkthrough-2/003.png" alt="Mode 1: Engineering — x-ray view, pressure map and drive simulation" loading="lazy" aria-hidden="true">
+            <img class="bmw-walkthrough__slide" src="images/work/bmw/walkthrough-2/004.png" alt="Mode 2: Design — CMF hotspots and BMW Individual Configurator" loading="lazy" aria-hidden="true">
+            <img class="bmw-walkthrough__slide" src="images/work/bmw/walkthrough-2/005.png" alt="Mode 3: Performance — live aerodynamics simulation" loading="lazy" aria-hidden="true">
+            <img class="bmw-walkthrough__slide" src="images/work/bmw/walkthrough-2/006.png" alt="M-KINETIC — spin the physical model, the digital world responds" loading="lazy" aria-hidden="true">
+          </div>
+          <div class="bmw-walkthrough__controls">
+            <button class="bmw-walkthrough__arrow" type="button" data-direction="-1" aria-label="Previous M-KINETIC slide" disabled>←</button>
+            <span class="bmw-walkthrough__count" aria-live="polite">01 / 06</span>
+            <button class="bmw-walkthrough__arrow" type="button" data-direction="1" aria-label="Next M-KINETIC slide">→</button>
+          </div>
+        </div>
+
+        <div class="bmw-walkthrough" role="region" aria-label="BMW interface screen walkthrough" tabindex="0">
+          <div class="bmw-walkthrough__stage">
+            <img class="bmw-walkthrough__slide is-active" src="images/work/bmw/walkthrough/interaction-demo.png" alt="Start — align the logo" loading="lazy">
+            <img class="bmw-walkthrough__slide" src="images/work/bmw/walkthrough/scanning-align.png" alt="Logo found — scanning in progress" loading="lazy" aria-hidden="true">
+            <img class="bmw-walkthrough__slide" src="images/work/bmw/walkthrough/mode-design.png" alt="Choose Design mode" loading="lazy" aria-hidden="true">
+            <img class="bmw-walkthrough__slide" src="images/work/bmw/walkthrough/design-customization.png" alt="Explore Design customisation" loading="lazy" aria-hidden="true">
+            <img class="bmw-walkthrough__slide" src="images/work/bmw/walkthrough/exterior-customization.png" alt="Explore exterior details" loading="lazy" aria-hidden="true">
+            <img class="bmw-walkthrough__slide" src="images/work/bmw/walkthrough/design-wheels.png" alt="Design mode — M Forged Alloy Wheels customisation" loading="lazy" aria-hidden="true">
+            <img class="bmw-walkthrough__slide" src="images/work/bmw/walkthrough/interior-detail.png" alt="Explore interior details" loading="lazy" aria-hidden="true">
+            <img class="bmw-walkthrough__slide" src="images/work/bmw/walkthrough/mode-performance.png" alt="Choose Performance mode" loading="lazy" aria-hidden="true">
+            <img class="bmw-walkthrough__slide" src="images/work/bmw/walkthrough/performance-aero.png" alt="Performance mode — live aerodynamics simulation" loading="lazy" aria-hidden="true">
+            <img class="bmw-walkthrough__slide" src="images/work/bmw/walkthrough/mode-engineering.png" alt="Choose Engineering mode" loading="lazy" aria-hidden="true">
+            <img class="bmw-walkthrough__slide" src="images/work/bmw/walkthrough/engineering-home.png" alt="Engineering mode — inspect hotspots" loading="lazy" aria-hidden="true">
+            <img class="bmw-walkthrough__slide" src="images/work/bmw/walkthrough/engineering-heatmap.png" alt="Engineering mode — pressure map view" loading="lazy" aria-hidden="true">
+            <img class="bmw-walkthrough__slide" src="images/work/bmw/walkthrough/engineering-info.png" alt="Engineering mode — engine anatomy detail" loading="lazy" aria-hidden="true">
+            <img class="bmw-walkthrough__slide" src="images/work/bmw/walkthrough/engineering-xray.png" alt="Explore the engineering view" loading="lazy" aria-hidden="true">
+          </div>
+          <div class="bmw-walkthrough__controls">
+            <button class="bmw-walkthrough__arrow" type="button" data-direction="-1" aria-label="Previous BMW interface screen" disabled>←</button>
+            <span class="bmw-walkthrough__count" aria-live="polite">01 / 08</span>
+            <button class="bmw-walkthrough__arrow" type="button" data-direction="1" aria-label="Next BMW interface screen">→</button>
+          </div>
+          <a href="https://www.figma.com/design/6wDFPY09MDYxMdligvJON9/BMW-Group?node-id=174-2096" target="_blank" rel="noopener" class="bmw-walkthrough__figma-link">View interaction flow in Figma ↗</a>
+        </div>
+
+        <div class="img-row-5">
+          <img src="images/work/bmw/process-1.png" alt="Process photo 1" style="aspect-ratio: 194 / 109;">
+          <img src="images/work/bmw/process-2.png" alt="Process photo 2" style="aspect-ratio: 194 / 109;">
+          <img src="images/work/bmw/process-3.png" alt="Process photo 3" style="aspect-ratio: 194 / 109;">
+          <img src="images/work/bmw/process-4.png" alt="Process photo 4" style="aspect-ratio: 194 / 109;">
+          <img src="images/work/bmw/process-5.png" alt="Process photo 5" style="aspect-ratio: 194 / 109;">
+        </div>
+
+        <img src="images/work/bmw/moodboard.png" alt="Interaction and UI details moodboard" style="aspect-ratio: 1042 / 587;">
+        <img src="images/work/bmw/slide-experience-to-life.png" alt="User journey overview — bringing the experience to life" style="aspect-ratio: 1038 / 584;">
+        <img src="images/work/bmw/slide-colour-type.png" alt="Defined through colour and type" style="aspect-ratio: 1038 / 584;">
+        <img src="images/work/bmw/slide-hardware.png" alt="Built on reliable hardware" style="aspect-ratio: 1036.444 / 583;">
+        <img src="images/work/bmw/slide-research-gap.png" alt="The research revealed a gap" style="aspect-ratio: 1040 / 585;">
+        <img src="images/work/bmw/slide-layout-motion.png" alt="Refined through layout and motion" style="aspect-ratio: 1042 / 586;">
+        <img src="images/work/bmw/slide-ucd-principles.png" alt="Grounded in UCD principles" style="aspect-ratio: 1040 / 585;">
+        <img src="images/work/bmw/slide-journey-touch.png" alt="The journey begins with touch" style="aspect-ratio: 1028 / 578;">
+        <img src="images/work/bmw/slide-active-learning.png" alt="Deepening into active learning" style="aspect-ratio: 1035 / 582;">
+
+        <img src="images/work/bmw/interaction-flow.png" alt="Interaction flow map across the Design, Performance and Engineering modes" style="aspect-ratio: 1028 / 383;">
+
+        <div class="bmw-video" data-video-id="s2VigExmoh0" style="aspect-ratio: 1028 / 578;">
+          <img class="bmw-video__thumb" src="https://img.youtube.com/vi/s2VigExmoh0/maxresdefault.jpg" alt="BMW AR interaction demo — video preview" loading="lazy" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/s2VigExmoh0/hqdefault.jpg';">
+          <button class="bmw-video__play" type="button" aria-label="Play the BMW AR interaction demo video">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+        </div>
+
+        <div class="bmw-sketches" data-base="images/work/bmw/sketches" data-groups='[{"folder":"car-knowledge-research","prefix":"sketch","ext":"jpg","total":14,"label":"Sketch","caption":"Sketches for Car Knowledge &amp; Idea Research"},{"folder":"3d-animation-footage","prefix":"footage","ext":"png","total":8,"label":"Footage","caption":"Footage Working For 3D Animation"}]'>
+          <div class="bmw-sketches__preview">
+            <img class="bmw-sketches__preview-img" src="images/work/bmw/sketches/car-knowledge-research/sketch-01.jpg" alt="Sketch 1 of 14 — Sketches for Car Knowledge &amp; Idea Research">
+            <p class="bmw-sketches__caption">Sketches for Car Knowledge &amp; Idea Research</p>
+          </div>
+          <div class="bmw-sketches__nav">
+            <button class="bmw-sketches__arrow bmw-sketches__arrow--up" type="button" aria-label="Show previous images" disabled>↑</button>
+            <div class="bmw-sketches__thumbs">
+              <button class="bmw-sketches__thumb is-active" type="button" data-index="0"><img src="images/work/bmw/sketches/car-knowledge-research/sketch-01.jpg" alt="Sketch 1 of 14" loading="lazy"></button>
+              <button class="bmw-sketches__thumb" type="button" data-index="1"><img src="images/work/bmw/sketches/car-knowledge-research/sketch-02.jpg" alt="Sketch 2 of 14" loading="lazy"></button>
+              <button class="bmw-sketches__thumb" type="button" data-index="2"><img src="images/work/bmw/sketches/car-knowledge-research/sketch-03.jpg" alt="Sketch 3 of 14" loading="lazy"></button>
+            </div>
+            <button class="bmw-sketches__arrow bmw-sketches__arrow--down" type="button" aria-label="Show more images">↓</button>
+          </div>
+        </div>
+      </div>
+    </article>
 
     <article id="feed" class="main-project-wrapper">
       <div class="cont-project-content">
@@ -100,6 +220,58 @@
       <!-- FEED: image order and grouping follow the exported Figma design (node 1:149). -->
       <div class="feed-gallery">
         <img class="feed-gallery__wide" src="images/work/feed/01-hero.png" alt="FEED project hero" loading="lazy">
+        <div class="bmw-walkthrough" role="region" aria-label="FEED case study walkthrough" tabindex="0">
+          <div class="bmw-walkthrough__stage">
+            <img class="bmw-walkthrough__slide is-active" src="images/work/feed/walkthrough-2/001.png" alt="FEED — QUT Final Year Project Exhibition title card" loading="lazy">
+            <img class="bmw-walkthrough__slide" src="images/work/feed/walkthrough-2/002.png" alt="Overview collage of the FEED interface across the full walkthrough" loading="lazy" aria-hidden="true">
+            <img class="bmw-walkthrough__slide" src="images/work/feed/walkthrough-2/003.png" alt="Phase 1: Learning — a playful tutorial teaches the knob and button controls" loading="lazy" aria-hidden="true">
+            <img class="bmw-walkthrough__slide" src="images/work/feed/walkthrough-2/004.png" alt="Phase 2: Choose — pick a topic and record your idea in 30 seconds" loading="lazy" aria-hidden="true">
+            <img class="bmw-walkthrough__slide" src="images/work/feed/walkthrough-2/005.png" alt="Phase 3: Wish — the Wishing Wall turns the processing wait into its own interaction" loading="lazy" aria-hidden="true">
+            <img class="bmw-walkthrough__slide" src="images/work/feed/walkthrough-2/006.png" alt="Phase 4: The Final Reveal — hold the button to reveal the finished video" loading="lazy" aria-hidden="true">
+            <img class="bmw-walkthrough__slide" src="images/work/feed/walkthrough-2/007.png" alt="FEED — feed an idea and turn it into something worth sharing" loading="lazy" aria-hidden="true">
+          </div>
+          <div class="bmw-walkthrough__controls">
+            <button class="bmw-walkthrough__arrow" type="button" data-direction="-1" aria-label="Previous FEED case study slide" disabled>←</button>
+            <span class="bmw-walkthrough__count" aria-live="polite">01 / 07</span>
+            <button class="bmw-walkthrough__arrow" type="button" data-direction="1" aria-label="Next FEED case study slide">→</button>
+          </div>
+        </div>
+        <div class="bmw-walkthrough" role="region" aria-label="FEED app walkthrough" tabindex="0">
+          <div class="bmw-walkthrough__stage">
+            <img class="bmw-walkthrough__slide is-active" src="images/work/feed/walkthrough/001-intro.png" alt="Nom is hungry — place it on the machine to wake it up" loading="lazy">
+            <img class="bmw-walkthrough__slide" src="images/work/feed/walkthrough/002-meet-nom.png" alt="Meet Nom — feed it your story and it turns it into something ready to share" loading="lazy" aria-hidden="true">
+            <img class="bmw-walkthrough__slide" src="images/work/feed/walkthrough/003-knob-instructions.png" alt="Twist the knob to choose, push to confirm" loading="lazy" aria-hidden="true">
+            <img class="bmw-walkthrough__slide" src="images/work/feed/walkthrough/004-pick-topic.png" alt="Pick a topic, then feed Nom your best idea" loading="lazy" aria-hidden="true">
+            <img class="bmw-walkthrough__slide" src="images/work/feed/walkthrough/005-topic-make.png" alt="Topic option — introduce something you make" loading="lazy" aria-hidden="true">
+            <img class="bmw-walkthrough__slide" src="images/work/feed/walkthrough/006-topic-tip.png" alt="Topic option — teach one useful tip" loading="lazy" aria-hidden="true">
+            <img class="bmw-walkthrough__slide" src="images/work/feed/walkthrough/007-topic-lesson.png" alt="Topic option — share a lesson you learned" loading="lazy" aria-hidden="true">
+            <img class="bmw-walkthrough__slide" src="images/work/feed/walkthrough/008-before-recording.png" alt="You've got 30 seconds to feed Nom your idea" loading="lazy" aria-hidden="true">
+            <img class="bmw-walkthrough__slide" src="images/work/feed/walkthrough/009-start-recording.png" alt="Alright, I'm listening — push to record and stop" loading="lazy" aria-hidden="true">
+            <img class="bmw-walkthrough__slide" src="images/work/feed/walkthrough/010-recording.png" alt="Recording in progress — push to stop" loading="lazy" aria-hidden="true">
+            <img class="bmw-walkthrough__slide" src="images/work/feed/walkthrough/011-end-recording.png" alt="Recording done — try again or feed it" loading="lazy" aria-hidden="true">
+            <img class="bmw-walkthrough__slide" src="images/work/feed/walkthrough/012-pick-seasoning.png" alt="Every good meal needs a little seasoning — pick a style" loading="lazy" aria-hidden="true">
+            <img class="bmw-walkthrough__slide" src="images/work/feed/walkthrough/013-wishing-wall-intro.png" alt="While Nom works its magic, take a photo and pin a message to Nom's Wall" loading="lazy" aria-hidden="true">
+            <img class="bmw-walkthrough__slide" src="images/work/feed/walkthrough/014-wishing-wall-photo-style.png" alt="Pick your photo style for the wishing wall polaroid" loading="lazy" aria-hidden="true">
+            <img class="bmw-walkthrough__slide" src="images/work/feed/walkthrough/015-wishing-wall-pose.png" alt="Strike a pose with Nom and press the red button" loading="lazy" aria-hidden="true">
+            <img class="bmw-walkthrough__slide" src="images/work/feed/walkthrough/016-wishing-wall-review.png" alt="Happy with the result? Try again or keep it" loading="lazy" aria-hidden="true">
+            <img class="bmw-walkthrough__slide" src="images/work/feed/walkthrough/017-wishing-wall-board.png" alt="Nom's Wall of pinned photos and messages — your video is ready" loading="lazy" aria-hidden="true">
+            <img class="bmw-walkthrough__slide" src="images/work/feed/walkthrough/018-output-ready.png" alt="Burp! Done — your idea is ready to serve" loading="lazy" aria-hidden="true">
+            <img class="bmw-walkthrough__slide" src="images/work/feed/walkthrough/019-reveal-output.png" alt="Output revealed — rate your experience" loading="lazy" aria-hidden="true">
+            <img class="bmw-walkthrough__slide" src="images/work/feed/walkthrough/020-ending.png" alt="Thanks for feeding me!" loading="lazy" aria-hidden="true">
+          </div>
+          <div class="bmw-walkthrough__controls">
+            <button class="bmw-walkthrough__arrow" type="button" data-direction="-1" aria-label="Previous FEED walkthrough slide" disabled>←</button>
+            <span class="bmw-walkthrough__count" aria-live="polite">01 / 20</span>
+            <button class="bmw-walkthrough__arrow" type="button" data-direction="1" aria-label="Next FEED walkthrough slide">→</button>
+          </div>
+        </div>
+        <div class="feed-gallery__thumbs">
+          <img src="images/work/feed/09-image.png" alt="FEED gallery thumbnail 1" loading="lazy">
+          <img src="images/work/feed/10-image.png" alt="FEED gallery thumbnail 2" loading="lazy">
+          <img src="images/work/feed/11-image.png" alt="FEED gallery thumbnail 3" loading="lazy">
+          <img src="images/work/feed/12-image.png" alt="FEED gallery thumbnail 4" loading="lazy">
+          <img src="images/work/feed/13-image.png" alt="FEED gallery thumbnail 5" loading="lazy">
+        </div>
         <img class="feed-gallery__wide" src="images/work/feed/02-banner.png" alt="FEED banner" loading="lazy">
         <img class="feed-gallery__wide" src="images/work/feed/03-overview.png" alt="FEED overview" loading="lazy">
         <div class="feed-gallery__split">
@@ -110,86 +282,29 @@
           <img src="images/work/feed/06-image.png" alt="FEED process visual 3" loading="lazy">
           <img src="images/work/feed/07-image.png" alt="FEED process visual 4" loading="lazy">
         </div>
-        <img class="feed-gallery__wide" src="images/work/feed/08-image.png" alt="FEED gallery overview" loading="lazy">
-        <div class="feed-gallery__thumbs">
-          <img src="images/work/feed/09-image.png" alt="FEED gallery thumbnail 1" loading="lazy">
-          <img src="images/work/feed/10-image.png" alt="FEED gallery thumbnail 2" loading="lazy">
-          <img src="images/work/feed/11-image.png" alt="FEED gallery thumbnail 3" loading="lazy">
-          <img src="images/work/feed/12-image.png" alt="FEED gallery thumbnail 4" loading="lazy">
-          <img src="images/work/feed/13-image.png" alt="FEED gallery thumbnail 5" loading="lazy">
-        </div>
         <img class="feed-gallery__wide" src="images/work/feed/14-image.png" alt="FEED project final showcase" loading="lazy">
         <img class="feed-gallery__wide" src="images/work/feed/15-final.png" alt="FEED final project image" loading="lazy">
-      </div>
-    </article>
-
-    <article id="bmw-m8" class="main-project-wrapper">
-      <div class="cont-project-content">
-        <div class="content-project-info first">
-          <h3 class="headline-project">BMW M8 AR Teaching Tool<br>Spatial Education Interaction</h3>
-          <div class="pill-year">2026</div>
+        <div class="bmw-video" data-video-id="EMWlEqwaoFU" style="aspect-ratio: 1037 / 583;">
+          <img class="bmw-video__thumb" src="https://img.youtube.com/vi/EMWlEqwaoFU/maxresdefault.jpg" alt="FEED project video preview" loading="lazy" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/EMWlEqwaoFU/hqdefault.jpg';">
+          <button class="bmw-video__play" type="button" aria-label="Play the FEED project video">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          </button>
         </div>
-
-        <div class="content-project-info">
-          <p class="body-copy title">Challenge:</p>
-          <p class="body-copy black">Design an engaging, non-expert-friendly way for the public to learn about the BMW M8 through a spatial, interactive installation, as part of a semester-long BMW Group x QT Design Academy integrated learning program.</p>
-        </div>
-
-        <div class="content-project-info">
-          <p class="body-copy title">Services:</p>
-          <div class="pill-services-cont">
-            <div class="pill-service">Spatial Interaction Design</div>
-            <div class="pill-service">AR/UX Design (Figma)</div>
-            <div class="pill-service">Concept Development</div>
-            <div class="pill-service">Industrial Design</div>
+        <div class="bmw-sketches" data-base="images/work/feed/sketches" data-groups='[{"folder":"ux-flow","prefix":"sketch","ext":"png","total":11,"label":"Sketch","caption":"Interaction Flow &amp; Screen Sketches"},{"folder":"character-design","prefix":"sketch","ext":"png","total":4,"label":"Sketch","caption":"Nom Character Design"},{"folder":"cabinet-build","prefix":"sketch","ext":"png","total":2,"label":"Sketch","caption":"Physical Cabinet Build Plans"}]'>
+          <div class="bmw-sketches__preview">
+            <img class="bmw-sketches__preview-img" src="images/work/feed/sketches/ux-flow/sketch-01.png" alt="Sketch 1 of 11 — Interaction Flow &amp; Screen Sketches">
+            <p class="bmw-sketches__caption">Interaction Flow &amp; Screen Sketches</p>
+          </div>
+          <div class="bmw-sketches__nav">
+            <button class="bmw-sketches__arrow bmw-sketches__arrow--up" type="button" aria-label="Show previous images" disabled>↑</button>
+            <div class="bmw-sketches__thumbs">
+              <button class="bmw-sketches__thumb is-active" type="button" data-index="0"><img src="images/work/feed/sketches/ux-flow/sketch-01.png" alt="Sketch 1 of 11" loading="lazy"></button>
+              <button class="bmw-sketches__thumb" type="button" data-index="1"><img src="images/work/feed/sketches/ux-flow/sketch-02.png" alt="Sketch 2 of 11" loading="lazy"></button>
+              <button class="bmw-sketches__thumb" type="button" data-index="2"><img src="images/work/feed/sketches/ux-flow/sketch-03.png" alt="Sketch 3 of 11" loading="lazy"></button>
+            </div>
+            <button class="bmw-sketches__arrow bmw-sketches__arrow--down" type="button" aria-label="Show more images">↓</button>
           </div>
         </div>
-
-        <div class="content-project-info">
-          <p class="body-copy title">Role:</p>
-          <p class="body-copy black">Designed a tabletop AR installation pairing a physical 3D model on a rotating wheel with a synced tablet interface, letting users spin the car to explore it from any angle. Designed three interactive modes in Figma — Design (materials, surface, color language), Performance (live airflow simulation with adjustable aero components), and Engineering (X-ray view of the M8's S63 twin-turbo engine) — translating complex automotive engineering into an approachable, hands-on learning experience for non-expert audiences.</p>
-        </div>
-      </div>
-
-      <div class="cont-project-imgs cont-project-imgs--stacked">
-        <img src="images/work/bmw/hero.png" alt="BMW Group x QUT Design Academy intro collage" style="aspect-ratio: 1041 / 553;">
-
-        <div class="bmw-walkthrough" role="region" aria-label="BMW interface screen walkthrough" tabindex="0">
-          <div class="bmw-walkthrough__stage">
-            <img class="bmw-walkthrough__slide is-active" src="images/work/bmw/interaction-demo.png" alt="Start — align the logo" loading="lazy">
-            <img class="bmw-walkthrough__slide" src="images/work/bmw/mode-design.png" alt="Choose Design mode" loading="lazy" aria-hidden="true">
-            <img class="bmw-walkthrough__slide" src="images/work/bmw/design-customization.png" alt="Explore Design customisation" loading="lazy" aria-hidden="true">
-            <img class="bmw-walkthrough__slide" src="images/work/bmw/exterior-customization.png" alt="Explore exterior details" loading="lazy" aria-hidden="true">
-            <img class="bmw-walkthrough__slide" src="images/work/bmw/interior-detail.png" alt="Explore interior details" loading="lazy" aria-hidden="true">
-            <img class="bmw-walkthrough__slide" src="images/work/bmw/mode-performance.png" alt="Choose Performance mode" loading="lazy" aria-hidden="true">
-            <img class="bmw-walkthrough__slide" src="images/work/bmw/mode-engineering.png" alt="Choose Engineering mode" loading="lazy" aria-hidden="true">
-            <img class="bmw-walkthrough__slide" src="images/work/bmw/engineering-xray.png" alt="Explore the engineering view" loading="lazy" aria-hidden="true">
-          </div>
-          <div class="bmw-walkthrough__controls">
-            <button class="bmw-walkthrough__arrow" type="button" data-direction="-1" aria-label="Previous BMW interface screen" disabled>←</button>
-            <span class="bmw-walkthrough__count" aria-live="polite">01 / 08</span>
-            <button class="bmw-walkthrough__arrow" type="button" data-direction="1" aria-label="Next BMW interface screen">→</button>
-          </div>
-        </div>
-
-        <div class="img-row-5">
-          <img src="images/work/bmw/process-1.png" alt="Process photo 1" style="aspect-ratio: 194 / 109;">
-          <img src="images/work/bmw/process-2.png" alt="Process photo 2" style="aspect-ratio: 194 / 109;">
-          <img src="images/work/bmw/process-3.png" alt="Process photo 3" style="aspect-ratio: 194 / 109;">
-          <img src="images/work/bmw/process-4.png" alt="Process photo 4" style="aspect-ratio: 194 / 109;">
-          <img src="images/work/bmw/process-5.png" alt="Process photo 5" style="aspect-ratio: 194 / 109;">
-        </div>
-
-        <img src="images/work/bmw/moodboard.png" alt="Interaction and UI details moodboard" style="aspect-ratio: 1042 / 587;">
-        <img src="images/work/bmw/slide-experience-to-life.png" alt="User journey overview — bringing the experience to life" style="aspect-ratio: 1038 / 584;">
-        <img src="images/work/bmw/slide-colour-type.png" alt="Defined through colour and type" style="aspect-ratio: 1038 / 584;">
-        <img src="images/work/bmw/slide-hardware.png" alt="Built on reliable hardware" style="aspect-ratio: 1036.444 / 583;">
-        <img src="images/work/bmw/slide-research-gap.png" alt="The research revealed a gap" style="aspect-ratio: 1040 / 585;">
-        <img src="images/work/bmw/slide-layout-motion.png" alt="Refined through layout and motion" style="aspect-ratio: 1042 / 586;">
-        <img src="images/work/bmw/slide-ucd-principles.png" alt="Grounded in UCD principles" style="aspect-ratio: 1040 / 585;">
-        <img src="images/work/bmw/slide-active-learning.png" alt="Deepening into active learning" style="aspect-ratio: 1035 / 582;">
-        <img src="images/work/bmw/slide-journey-touch.png" alt="The journey begins with touch" style="aspect-ratio: 1028 / 578;">
-        <img src="images/work/bmw/final-tablet.png" alt="Final tablet and physical model interaction" style="aspect-ratio: 1012 / 556;">
       </div>
     </article>
 
@@ -198,6 +313,7 @@
         <div class="content-project-info first">
           <h3 class="headline-project">Enchanted Forest<br>Monkey Canopy Malaysia</h3>
           <div class="pill-year">2025</div>
+          <div class="pill-internship">Internship</div>
           <a href="https://monkeyscanopy.com/best-amusement-parks-in-malaysia/enchanted-forest/" target="_blank" rel="noopener" class="pill-live-link">Visit Monkey's Canopy ↗</a>
         </div>
 
@@ -249,6 +365,15 @@
       </div>
     </article>
 
+    <section class="work-outro">
+      <h2 class="work-outro__heading">Want to know more about me?<br>Contact me!</h2>
+      <a href="mailto:raymondchin04@gmail.com" aria-label="Email Raymond at raymondchin04@gmail.com" title="Open email app to contact Raymond" class="work-outro__cta">
+        <span class="work-outro__cta-label">Let's talk</span>
+        <span class="work-outro__cta-email">raymondchin04@gmail.com</span>
+      </a>
+    </section>
+
+    <!-- Hidden for now — not currently showcased, keep markup for easy restore:
     <article id="study-for-change" class="main-project-wrapper">
       <div class="cont-project-content">
         <div class="content-project-info first">
@@ -347,6 +472,8 @@
         <img src="images/work/xrgem/14-final.png" alt="XRJAM final project image" loading="lazy">
       </div>
     </article>
+    -->
+
 
     </main>
   </div>

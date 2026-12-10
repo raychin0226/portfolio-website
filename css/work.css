@@ -164,6 +164,66 @@
   margin-bottom: 0;
 }
 
+/* Outro CTA — closes out the project scroll with a contact prompt. */
+.work-outro {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2rem;
+  background-color: #1a1a1a;
+  border-radius: 16px;
+  padding: 5rem 2rem;
+}
+
+.work-outro__heading {
+  color: #fff;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 600;
+  line-height: 130%;
+}
+
+.work-outro__cta {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  padding: 1.1rem 2rem;
+  border-radius: 20rem;
+  background-color: #fff;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.work-outro__cta:hover {
+  background-color: #3559fe;
+  transform: translateY(-2px);
+}
+
+.work-outro__cta:hover .work-outro__cta-label,
+.work-outro__cta:hover .work-outro__cta-email {
+  color: #fff;
+}
+
+.work-outro__cta-label {
+  color: #1a1a1a;
+  font-family: Arial, sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  transition: color 0.25s ease;
+}
+
+.work-outro__cta-email {
+  color: #3559fe;
+  font-family: Arial, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition: color 0.25s ease;
+}
+
 /* 4-column content grid — matches juanmora.co .cont-project-content */
 .cont-project-content {
   display: grid;
@@ -205,6 +265,23 @@
   font-family: Arial, sans-serif;
   font-size: 0.65rem;
   font-weight: 400;
+  line-height: 100%;
+}
+
+.pill-internship {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  color: #3559fe;
+  letter-spacing: 0.02rem;
+  background-color: #3559fe14;
+  border: 1px solid #3559fe3d;
+  border-radius: 20rem;
+  padding: 0.4rem 0.6rem 0.38rem;
+  font-family: Arial, sans-serif;
+  font-size: 0.65rem;
+  font-weight: 600;
   line-height: 100%;
 }
 
@@ -543,6 +620,39 @@
 .bmw-walkthrough__arrow:focus-visible{outline:3px solid #f99e76;outline-offset:2px}
 .bmw-walkthrough__arrow:disabled{opacity:.3;cursor:not-allowed}
 .bmw-walkthrough__count{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;min-width:52px;text-align:center}
+.bmw-walkthrough__figma-link{position:absolute;top:18px;right:18px;display:inline-flex;align-items:center;justify-content:center;color:#fff;background:rgba(30,30,30,.72);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(10px);border-radius:99px;padding:.5rem .9rem;font-family:Arial,sans-serif;font-size:.75rem;font-weight:600;line-height:100%;text-decoration:none;transition:background-color .25s ease}
+.bmw-walkthrough__figma-link:hover{background-color:#3559fe}
+/* BMW case-study video: click-to-load YouTube thumbnail, swapped for an iframe on click. */
+.bmw-video{position:relative;width:100%;border-radius:16px;overflow:hidden;background:#101010;cursor:pointer;border:0;padding:0;display:block}
+.bmw-video__thumb{width:100%;height:100%;object-fit:cover;display:block}
+.bmw-video__play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(20,20,20,.65);backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s ease,transform .2s ease}
+.bmw-video__play svg{margin-left:4px}
+.bmw-video:hover .bmw-video__play{background:rgba(249,158,118,.85);transform:translate(-50%,-50%) scale(1.06)}
+.bmw-video__play:focus-visible{outline:3px solid #f99e76;outline-offset:3px}
+.bmw-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+
+/* BMW sketches gallery: click a thumbnail to preview it large; arrows page through the combined set. */
+.bmw-sketches{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:28px;align-items:center}
+.bmw-sketches__preview{position:relative;min-width:0;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#101010}
+.bmw-sketches__preview-img{width:100%;height:100%;object-fit:contain;display:block;transition:opacity .2s ease}
+.bmw-sketches__caption{position:absolute;left:0;right:0;bottom:0;margin:0;padding:28px 24px 18px;font-size:.95rem;font-weight:600;color:#fff;background:linear-gradient(to top,rgba(0,0,0,.65),rgba(0,0,0,0))}
+.bmw-sketches__nav{display:flex;flex-direction:column;align-items:center;gap:10px;align-self:stretch;justify-content:space-between}
+.bmw-sketches__arrow{appearance:none;width:100%;height:32px;border-radius:8px;border:1px solid #e0e0e0;background:#fff;color:#1a1a1a;cursor:pointer;font-size:16px;line-height:1;display:grid;place-items:center}
+.bmw-sketches__arrow:hover:not(:disabled){background:#f4f4f4}
+.bmw-sketches__arrow:disabled{opacity:.3;cursor:not-allowed}
+.bmw-sketches__thumbs{display:flex;flex-direction:column;gap:12px;width:100%}
+.bmw-sketches__thumb{appearance:none;padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;aspect-ratio:16/9;cursor:pointer;background:#101010;opacity:.65;transition:opacity .2s ease,border-color .2s ease}
+.bmw-sketches__thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.bmw-sketches__thumb:hover{opacity:.9}
+.bmw-sketches__thumb.is-active{opacity:1;border-color:#f99e76}
+@media(max-width:650px){
+  .bmw-sketches{grid-template-columns:minmax(0,1fr) 92px;gap:10px}
+  .bmw-sketches__thumbs{gap:6px}
+  .bmw-sketches__caption{padding:16px 12px 10px;font-size:.8rem}
+  .bmw-video__play{width:52px;height:52px}
+  .bmw-video__play svg{width:20px;height:20px}
+}
+
 /* Figma-inspired gallery proportions. No exported originals are modified. */
 .portfolio-figma-gallery{width:100%;padding:0 1.5rem 1.5rem;display:flex;flex-direction:column;gap:18px}
 .portfolio-figma-gallery img{display:block;width:100%;height:100%;object-fit:cover;border-radius:16px}
@@ -554,7 +664,7 @@
 .figma-grid--two img{aspect-ratio:506/452}
 .figma-grid--xrjam-documentation img{aspect-ratio:512/288}
 .portfolio-figma-gallery--forest>a{display:block}
-@media(max-width:650px){.portfolio-figma-gallery{padding:0 12px 12px;gap:10px}.figma-grid{gap:8px}.figma-grid--four{grid-template-columns:repeat(2,minmax(0,1fr))}.bmw-walkthrough__controls{bottom:8px;right:8px;gap:5px;padding:4px}.bmw-walkthrough__arrow{width:32px;height:32px;font-size:21px}.bmw-walkthrough__count{font-size:11px}}
+@media(max-width:650px){.portfolio-figma-gallery{padding:0 12px 12px;gap:10px}.figma-grid{gap:8px}.figma-grid--four{grid-template-columns:repeat(2,minmax(0,1fr))}.bmw-walkthrough__controls{bottom:8px;right:8px;gap:5px;padding:4px}.bmw-walkthrough__arrow{width:32px;height:32px;font-size:21px}.bmw-walkthrough__count{font-size:11px}.bmw-walkthrough__figma-link{top:8px;right:8px;padding:.4rem .7rem;font-size:.65rem}}
 
 /* Figma-matched 2026 exports: XRJAM and Enchanted Forest galleries. */
 .portfolio-figma-gallery--xrjam img, .portfolio-figma-gallery--forest img{height:auto;object-fit:contain;max-width:100%;}

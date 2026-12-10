@@ -24,6 +24,42 @@
   }
 })();
 
+// Email buttons (mailto: links): clicking still tries to open the visitor's mail
+// app as normal, but since that silently does nothing when no mail client is
+// configured, we also copy the address to the clipboard and show a toast so the
+// click always gives visible confirmation.
+(function initMailtoFeedback() {
+  const links = document.querySelectorAll('a[href^="mailto:"]');
+  if (!links.length) return;
+
+  let toast;
+  let hideTimer;
+  function showToast(message) {
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.className = 'mailto-toast';
+      document.body.appendChild(toast);
+    }
+    toast.textContent = message;
+    toast.classList.add('is-visible');
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => toast.classList.remove('is-visible'), 2500);
+  }
+
+  links.forEach((link) => {
+    link.addEventListener('click', () => {
+      const email = link.href.replace(/^mailto:/, '').split('?')[0];
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email)
+          .then(() => showToast('Email copied — ' + email))
+          .catch(() => showToast(email));
+      } else {
+        showToast(email);
+      }
+    });
+  });
+})();
+
 // Smooth scrolling with a safe fallback when the external Lenis library is unavailable.
 // Respect reduced-motion preferences and let the browser manage touch scrolling.
 if (typeof Lenis !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -83,21 +119,91 @@ if (typeof Lenis !== 'undefined' && !window.matchMedia('(prefers-reduced-motion:
 
 // BMW original UI screenshot walkthrough; works with mouse, touch and keyboard.
 (function initBMWWalkthrough(){
-  const gallery=document.querySelector('.bmw-walkthrough');
-  if(!gallery)return;
-  const slides=Array.from(gallery.querySelectorAll('.bmw-walkthrough__slide'));
-  const prev=gallery.querySelector('[data-direction="-1"]');
-  const next=gallery.querySelector('[data-direction="1"]');
-  const count=gallery.querySelector('.bmw-walkthrough__count');
-  let index=0;
-  function goTo(n){
-    index=Math.max(0,Math.min(slides.length-1,n));
-    slides.forEach((el,i)=>{const active=i===index;el.classList.toggle('is-active',active);el.setAttribute('aria-hidden',String(!active));});
-    prev.disabled=index===0;next.disabled=index===slides.length-1;
-    count.textContent=String(index+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
-  }
-  prev.addEventListener('click',()=>goTo(index-1));
-  next.addEventListener('click',()=>goTo(index+1));
-  gallery.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();goTo(index+(e.key==='ArrowRight'?1:-1));}});
-  goTo(0);
+  document.querySelectorAll('.bmw-walkthrough').forEach(function(gallery){
+    const slides=Array.from(gallery.querySelectorAll('.bmw-walkthrough__slide'));
+    const prev=gallery.querySelector('[data-direction="-1"]');
+    const next=gallery.querySelector('[data-direction="1"]');
+    const count=gallery.querySelector('.bmw-walkthrough__count');
+    let index=0;
+    function goTo(n){
+      index=Math.max(0,Math.min(slides.length-1,n));
+      slides.forEach((el,i)=>{const active=i===index;el.classList.toggle('is-active',active);el.setAttribute('aria-hidden',String(!active));});
+      prev.disabled=index===0;next.disabled=index===slides.length-1;
+      count.textContent=String(index+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+    }
+    prev.addEventListener('click',()=>goTo(index-1));
+    next.addEventListener('click',()=>goTo(index+1));
+    gallery.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();goTo(index+(e.key==='ArrowRight'?1:-1));}});
+    goTo(0);
+  });
+})();
+
+// BMW case-study video: swap the YouTube thumbnail for an embedded iframe on click.
+(function initBMWVideo(){
+  document.querySelectorAll('.bmw-video').forEach(function(el){
+    const videoId=el.dataset.videoId;
+    function load(){
+      el.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+videoId+'?autoplay=1&rel=0" title="Project video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+    }
+    el.addEventListener('click',load);
+    el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();load();}});
+  });
+})();
+
+// BMW sketches gallery: page through 14 photos three at a time, click a thumbnail to preview it large.
+(function initBMWSketches(){
+  document.querySelectorAll('.bmw-sketches').forEach(function(root){
+    const groups=JSON.parse(root.dataset.groups);
+    const base=root.dataset.base||'images/work/bmw/sketches';
+    const items=[];
+    groups.forEach(function(g){
+      for(let i=1;i<=g.total;i++){
+        items.push({
+          src:base+'/'+g.folder+'/'+g.prefix+'-'+String(i).padStart(2,'0')+'.'+g.ext,
+          alt:g.label+' '+i+' of '+g.total,
+          caption:g.caption
+        });
+      }
+    });
+    const total=items.length;
+    const previewImg=root.querySelector('.bmw-sketches__preview-img');
+    const captionEl=root.querySelector('.bmw-sketches__caption');
+    const thumbs=Array.from(root.querySelectorAll('.bmw-sketches__thumb'));
+    const upArrow=root.querySelector('.bmw-sketches__arrow--up');
+    const downArrow=root.querySelector('.bmw-sketches__arrow--down');
+
+    let windowStart=0; // 0-based index of first visible thumbnail
+    let selected=0;
+
+    function render(){
+      thumbs.forEach((btn,i)=>{
+        const idx=windowStart+i;
+        const item=items[idx];
+        const img=btn.querySelector('img');
+        img.src=item.src;
+        img.alt=item.alt;
+        btn.dataset.index=String(idx);
+        btn.classList.toggle('is-active',idx===selected);
+      });
+      upArrow.disabled=windowStart===0;
+      downArrow.disabled=windowStart>=total-3;
+    }
+
+    function select(idx){
+      selected=idx;
+      const item=items[idx];
+      previewImg.src=item.src;
+      previewImg.alt=item.alt+' — '+item.caption;
+      captionEl.textContent=item.caption;
+      render();
+    }
+
+    thumbs.forEach(btn=>{
+      btn.addEventListener('click',()=>select(Number(btn.dataset.index)));
+    });
+    upArrow.addEventListener('click',()=>{windowStart=Math.max(0,windowStart-1);render();});
+    downArrow.addEventListener('click',()=>{windowStart=Math.min(total-3,windowStart+1);render();});
+
+    render();
+  });
 })();

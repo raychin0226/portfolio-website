@@ -668,6 +668,8 @@
 
 /* Figma-matched 2026 exports: XRJAM and Enchanted Forest galleries. */
 .portfolio-figma-gallery--xrjam img, .portfolio-figma-gallery--forest img{height:auto;object-fit:contain;max-width:100%;}
+.portfolio-figma-gallery--forest .bmw-video__thumb{height:100%;object-fit:cover;}
+.portfolio-figma-gallery--xrjam .bmw-walkthrough__slide{height:100%;}
 .portfolio-figma-gallery--xrjam>.figma-full,.portfolio-figma-gallery--forest>.figma-full{aspect-ratio:auto}
 .figma-grid--xrjam-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
 .figma-grid--xrjam-pair img{aspect-ratio:506/452}

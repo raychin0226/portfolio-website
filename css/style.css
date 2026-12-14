@@ -222,3 +222,85 @@ body {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* Instagram account chooser: lets a visitor pick which Instagram to open. */
+.ig-chooser {
+  position: relative;
+  display: inline-flex;
+}
+
+.ig-chooser__trigger {
+  appearance: none;
+  border: none;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.footer-social-link.ig-chooser__trigger {
+  background: none;
+}
+
+.ig-chooser__menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 210px;
+  padding: 6px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+}
+
+.ig-chooser--footer .ig-chooser__menu {
+  --ig-shift: 0px;
+  top: auto;
+  right: auto;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(calc(-50% + var(--ig-shift))) translateY(-6px);
+}
+
+.ig-chooser.is-open .ig-chooser__menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.ig-chooser--footer.is-open .ig-chooser__menu {
+  transform: translateX(calc(-50% + var(--ig-shift))) translateY(0);
+}
+
+.ig-chooser__option {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  text-decoration: none;
+  color: #1a1a1a;
+}
+
+.ig-chooser__option:hover,
+.ig-chooser__option:focus-visible {
+  background-color: #f2f2f2;
+}
+
+.ig-chooser__option-label {
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.ig-chooser__option-handle {
+  font-size: 0.68rem;
+  color: #8a8a8a;
+}

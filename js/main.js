@@ -229,3 +229,63 @@ if (typeof Lenis !== 'undefined' && !window.matchMedia('(prefers-reduced-motion:
     render();
   });
 })();
+
+// Instagram account chooser: a trigger (icon button or footer link) opens a small
+// menu offering a choice of Instagram accounts to visit. Present on multiple pages
+// and possibly multiple times per page, so every instance is handled independently.
+(function initIgChooser() {
+  const choosers = document.querySelectorAll('.ig-chooser');
+  if (!choosers.length) return;
+
+  const close = (chooser) => {
+    chooser.classList.remove('is-open');
+    chooser.querySelector('.ig-chooser__trigger')?.setAttribute('aria-expanded', 'false');
+    const menu = chooser.querySelector('.ig-chooser__menu');
+    if (menu) menu.style.setProperty('--ig-shift', '0px');
+  };
+
+  const closeAll = (except) => {
+    choosers.forEach((chooser) => {
+      if (chooser !== except) close(chooser);
+    });
+  };
+
+  // Keeps the footer variant's centered menu from spilling past the viewport
+  // edge, since its trigger can sit anywhere from the far left to far right
+  // of the page depending on layout width.
+  const keepInViewport = (chooser) => {
+    if (!chooser.classList.contains('ig-chooser--footer')) return;
+    const menu = chooser.querySelector('.ig-chooser__menu');
+    if (!menu) return;
+    const margin = 12;
+    const rect = menu.getBoundingClientRect();
+    const overflowRight = rect.right - (window.innerWidth - margin);
+    const overflowLeft = margin - rect.left;
+    let shift = 0;
+    if (overflowRight > 0) shift = -overflowRight;
+    else if (overflowLeft > 0) shift = overflowLeft;
+    menu.style.setProperty('--ig-shift', `${shift}px`);
+  };
+
+  choosers.forEach((chooser) => {
+    const trigger = chooser.querySelector('.ig-chooser__trigger');
+    if (!trigger) return;
+
+    trigger.addEventListener('click', (event) => {
+      event.preventDefault();
+      const isOpen = !chooser.classList.contains('is-open');
+      closeAll(chooser);
+      chooser.classList.toggle('is-open', isOpen);
+      trigger.setAttribute('aria-expanded', String(isOpen));
+      if (isOpen) keepInViewport(chooser);
+    });
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!event.target.closest('.ig-chooser')) closeAll(null);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeAll(null);
+  });
+})();

@@ -250,15 +250,6 @@
 .list-ai-skills li {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-}
-
-.list-ai-skills .dot-project {
-  width: 6px;
-  height: 6px;
-  margin-top: 8px;
-  background-color: transparent;
-  border: 1.5px solid var(--orange2);
 }
 
 .list-ai-skills .body-copy.home-work {

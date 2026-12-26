@@ -199,6 +199,20 @@
   background-color: var(--bg-grey);
   border-radius: 24px;
   padding: 2.4vw 2vw;
+  transition: background-color 0.3s ease;
+}
+
+.service-wrapper:hover {
+  background-color: var(--orange2);
+}
+
+.service-wrapper:hover .service-h2,
+.service-wrapper:hover .body-copy.home-work {
+  color: #fff;
+}
+
+.service-wrapper:hover .dot-project {
+  background-color: #fff;
 }
 
 .cont-text-service {
@@ -220,6 +234,7 @@
   border-radius: 50%;
   background-color: var(--orange2);
   flex-shrink: 0;
+  transition: background-color 0.3s ease;
 }
 
 .service-h2 {
@@ -229,6 +244,7 @@
   font-size: 2.2vw;
   line-height: 100%;
   margin: 0;
+  transition: color 0.3s ease;
 }
 
 .body-copy.home-work {
@@ -236,6 +252,7 @@
   max-width: 360px;
   color: var(--grey);
   margin: 0;
+  transition: color 0.3s ease;
 }
 
 .list-ai-skills {

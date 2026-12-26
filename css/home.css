@@ -186,26 +186,26 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 2vw;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5vw;
 }
 
 .service-wrapper {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4vw;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.2vw;
   background-color: var(--bg-grey);
   border-radius: 24px;
-  padding: 3vw 4vw;
+  padding: 2.4vw 2vw;
 }
 
 .cont-text-service {
   display: flex;
   flex-direction: column;
   gap: 1vw;
-  flex: 1;
+  width: 100%;
 }
 
 .cont-title-service {
@@ -644,6 +644,10 @@
   .click-scroll-text {
     font-size: 8vw;
     max-width: 100%;
+  }
+
+  .main-wrapper-services {
+    grid-template-columns: 1fr;
   }
 
   .service-wrapper {

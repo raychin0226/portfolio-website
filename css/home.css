@@ -254,7 +254,11 @@
 }
 
 .list-ai-skills .dot-project {
-  margin-top: 6px;
+  width: 6px;
+  height: 6px;
+  margin-top: 8px;
+  background-color: transparent;
+  border: 1.5px solid var(--orange2);
 }
 
 .list-ai-skills .body-copy.home-work {

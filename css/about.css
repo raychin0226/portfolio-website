@@ -27,6 +27,29 @@
   margin-right: 1vw;
 }
 
+.about-hero-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4vw;
+}
+
+.about-hero-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4vw;
+}
+
+.about-hero-availability,
+.about-hero-location {
+  color: #fff;
+  opacity: 0.85;
+  font-family: Arial, sans-serif;
+  font-weight: 500;
+  font-size: 1.1vw;
+  line-height: 1.4;
+  margin: 0;
+}
+
 /* Bio */
 .about-bio-section {
   background-color: var(--bg-grey);
@@ -252,6 +275,8 @@
   .about-hero-section { min-height: 62svh; padding: 70px 20px 56px; background-position: 55% center; }
   .text-headline-about { font-size: clamp(34px, 9vw, 55px); max-width: 100%; letter-spacing: -.045em; line-height: 1.1; overflow-wrap: anywhere; }
   .text-span-5 { margin-right: 8px; }
+  .about-hero-inner { gap: 16px; }
+  .about-hero-availability, .about-hero-location { font-size: 15px; }
   .about-bio-section { padding-top: 42px; padding-bottom: 54px; }
   .cont-bio-item { padding: 26px 0; gap: 16px; }
   .headline-bio { font-size: 27px; }

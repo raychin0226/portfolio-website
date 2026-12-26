@@ -238,6 +238,29 @@
   margin: 0;
 }
 
+.list-ai-skills {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 6px 0 0;
+  padding: 0;
+}
+
+.list-ai-skills li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.list-ai-skills .dot-project {
+  margin-top: 6px;
+}
+
+.list-ai-skills .body-copy.home-work {
+  max-width: 420px;
+}
+
 .cont-imgs-service--placeholder {
   flex: 1;
   display: flex;

@@ -331,17 +331,19 @@
 
   .bio-row__headline {
     font-size: clamp(32px, 9vw, 44px);
+    text-align: center;
   }
 
   .bio-row--approach .bio-row__headline {
-    text-align: left;
+    text-align: center;
   }
 
   .bio-row__person--who,
   .bio-row__person--approach {
-    left: auto;
-    right: 0;
-    width: 32%;
+    left: 50%;
+    right: auto;
+    width: 38%;
+    transform: translateX(-50%);
   }
 
   .bio-row__text {

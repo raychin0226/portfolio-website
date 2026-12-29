@@ -117,7 +117,11 @@ body {
   }
 
   .hero-stage__person {
-    display: none;
+    left: 50%;
+    top: 190px;
+    width: 68%;
+    height: calc(100% - 190px);
+    transform: translateX(-50%);
   }
 
   .hero-stage__headline {

@@ -10,6 +10,150 @@ body {
   color: #fff;
 }
 
+/* Layered hero graphic (background photo + person cutout + text), positioned
+   to match a fixed design composition. Shared by the Home and About heroes. */
+.hero-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 7950 / 4439;
+  overflow: hidden;
+  background-color: #000;
+  color: #fff;
+}
+
+.hero-stage__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-stage__scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.32);
+}
+
+.hero-stage__fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 79%, #000 100%);
+}
+
+.hero-stage__headline {
+  position: absolute;
+  left: 5.1%;
+  top: 9.98%;
+  width: 81.3%;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #fff;
+}
+
+.hero-stage__line {
+  display: block;
+}
+
+.hero-stage__line--1 {
+  font-size: 6.92vw;
+  font-weight: 700;
+}
+
+.hero-stage__line--2 {
+  font-size: 5.79vw;
+  font-weight: 600;
+  font-style: italic;
+}
+
+.hero-stage__line--3 {
+  font-size: 3.22vw;
+  font-weight: 300;
+  font-style: italic;
+}
+
+.hero-stage__person {
+  position: absolute;
+  left: 44.53%;
+  top: 9.98%;
+  width: 22.29%;
+  height: 90.02%;
+  object-fit: contain;
+  object-position: bottom center;
+}
+
+.hero-stage__meta {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 86.84%;
+  margin: 0;
+  text-align: center;
+}
+
+.hero-stage__meta p {
+  margin: 0;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+.hero-stage__meta-availability {
+  font-size: 2.06vw;
+  font-weight: 500;
+}
+
+.hero-stage__meta-location {
+  font-size: 1.56vw;
+  font-weight: 300;
+  font-style: italic;
+  opacity: 0.85;
+  margin-top: 0.3em;
+}
+
+@media (max-width: 767px) {
+  .hero-stage {
+    aspect-ratio: unset;
+    min-height: min(78svh, 720px);
+  }
+
+  .hero-stage__person {
+    display: none;
+  }
+
+  .hero-stage__headline {
+    left: 20px;
+    top: 56px;
+    width: calc(100% - 40px);
+  }
+
+  .hero-stage__line--1 {
+    font-size: clamp(34px, 9vw, 56px);
+  }
+
+  .hero-stage__line--2 {
+    font-size: clamp(26px, 7vw, 42px);
+  }
+
+  .hero-stage__line--3 {
+    font-size: clamp(16px, 4.2vw, 24px);
+  }
+
+  .hero-stage__meta {
+    top: auto;
+    bottom: 28px;
+    left: 20px;
+    right: 20px;
+  }
+
+  .hero-stage__meta-availability {
+    font-size: clamp(13px, 3.6vw, 16px);
+  }
+
+  .hero-stage__meta-location {
+    font-size: clamp(11px, 3vw, 14px);
+  }
+}
+
 /* Header fades out and slides up when scrolling down, and drops back in when
    scrolling up (js/main.js toggles .nav-hidden). */
 header {

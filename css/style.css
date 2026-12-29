@@ -10,6 +10,18 @@ body {
   color: #fff;
 }
 
+/* Header fades out and slides up when scrolling down, and drops back in when
+   scrolling up (js/main.js toggles .nav-hidden). */
+header {
+  transition: transform 0.35s ease, opacity 0.3s ease;
+}
+
+header.nav-hidden {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* Page loader — covers the page while it finishes loading, matching the
    premium-feeling interstitial on juanmora.co. Fades out once window 'load' fires. */
 .page-loader {

@@ -24,6 +24,39 @@
   }
 })();
 
+// Header hide-on-scroll-down / reveal-on-scroll-up. Stays visible near the top
+// of the page and while the work-page mobile menu is open.
+(function initHeaderScrollHide() {
+  const header = document.querySelector('header');
+  if (!header) return;
+
+  let lastY = window.scrollY;
+  let ticking = false;
+
+  function onScroll() {
+    const y = window.scrollY;
+    const goingDown = y > lastY;
+
+    if (document.body.classList.contains('is-menu-open')) {
+      header.classList.remove('nav-hidden');
+    } else if (goingDown && y > header.offsetHeight) {
+      header.classList.add('nav-hidden');
+    } else {
+      header.classList.remove('nav-hidden');
+    }
+
+    lastY = y;
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(onScroll);
+      ticking = true;
+    }
+  }, { passive: true });
+})();
+
 // Email buttons (mailto: links): clicking still tries to open the visitor's mail
 // app as normal, but since that silently does nothing when no mail client is
 // configured, we also copy the address to the clipboard and show a toast so the

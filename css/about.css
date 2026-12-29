@@ -9,33 +9,86 @@
   padding: 6vw 7vw;
 }
 
-.cont-bio-item {
+.bio-row {
   display: flex;
+  align-items: stretch;
   gap: 4vw;
   padding: 3vw 0;
 }
 
-.cont-bio-text {
+.bio-row__lead {
+  position: relative;
   flex: 1;
 }
 
-.cont-bio-text.right {
+.bio-row__lead--right {
+  order: 2;
+}
+
+.bio-row__headline {
+  color: #000;
+  font-family: Arial, sans-serif;
+  font-weight: 700;
+  font-size: 5.15vw;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.bio-row--approach .bio-row__headline {
+  text-align: right;
+}
+
+.bio-row__person {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.bio-row__person--who {
+  right: 0;
+  width: 46%;
+  object-position: bottom right;
+}
+
+.bio-row__person--approach {
+  left: 12%;
+  width: 40%;
+  object-position: bottom left;
+}
+
+.bio-row__text {
   flex: 2;
 }
 
-.headline-bio {
+.bio-row__text .body-copy {
   color: var(--grey);
-  font-family: Arial, sans-serif;
-  font-weight: 600;
-  font-size: 1.8vw;
+  font-size: 1.3vw;
+  line-height: 160%;
   margin: 0;
 }
 
-.cont-bio-text .body-copy {
-  color: var(--grey);
-  font-size: 1rem;
-  line-height: 160%;
-  margin: 0;
+.bio-row--philosophy {
+  align-items: center;
+}
+
+.bio-row__sketch {
+  flex: 0 0 52%;
+  width: 52%;
+  height: auto;
+  display: block;
+}
+
+.bio-row--philosophy .bio-row__text {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.bio-row--philosophy .bio-row__headline {
+  font-size: 3.4vw;
+  margin-bottom: 1.5vw;
 }
 
 .bio-line {
@@ -182,19 +235,6 @@
 
 /* Responsive */
 @media (max-width: 991px) {
-  .cont-bio-item {
-    flex-direction: column;
-    gap: 1vw;
-  }
-
-  .headline-bio {
-    font-size: 4vw;
-  }
-
-  .cont-bio-text .body-copy {
-    font-size: 0.95rem;
-  }
-
   .cont-news-item {
     flex-direction: column;
     align-items: flex-start;
@@ -220,7 +260,56 @@
 /* About mobile only; the original desktop appearance is unchanged. */
 @media (max-width: 767px) {
   .about-bio-section { padding-top: 42px; padding-bottom: 54px; }
-  .cont-bio-item { padding: 26px 0; gap: 16px; }
-  .headline-bio { font-size: 27px; }
-  .cont-bio-text .body-copy { font-size: 15px; line-height: 1.7; }
+
+  .bio-row {
+    flex-direction: column;
+    padding: 24px 0;
+    gap: 16px;
+  }
+
+  .bio-row__lead {
+    order: -1;
+    flex: none;
+    width: 100%;
+    min-height: 120px;
+  }
+
+  .bio-row__headline {
+    font-size: clamp(32px, 9vw, 44px);
+  }
+
+  .bio-row--approach .bio-row__headline {
+    text-align: left;
+  }
+
+  .bio-row__person--who,
+  .bio-row__person--approach {
+    left: auto;
+    right: 0;
+    width: 32%;
+  }
+
+  .bio-row__text {
+    flex: none;
+    width: 100%;
+  }
+
+  .bio-row__text .body-copy {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .bio-row--philosophy {
+    flex-direction: column;
+  }
+
+  .bio-row__sketch {
+    flex: none;
+    width: 100%;
+  }
+
+  .bio-row--philosophy .bio-row__headline {
+    font-size: clamp(32px, 9vw, 44px);
+    margin-bottom: 12px;
+  }
 }

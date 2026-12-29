@@ -382,7 +382,7 @@
 }
 
 .h2-step1-1 {
-  color: var(--grey);
+  color: #ff670d;
   font-family: Arial, sans-serif;
   font-weight: 900;
   font-size: 7.7vw;
@@ -421,7 +421,7 @@
   flex-direction: column;
   justify-content: center;
   aspect-ratio: 2775 / 1833;
-  background-color: var(--grey);
+  background-color: #ff995e;
   border-radius: 20px;
   padding: 1.6vw;
   transition: background-color 0.3s ease;

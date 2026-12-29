@@ -10,6 +10,20 @@ body {
   color: #fff;
 }
 
+/* Visually hidden but still readable by screen readers / search engines --
+   used where text duplicates words already baked into a background image. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* Header fades out and slides up when scrolling down, and drops back in when
    scrolling up (js/main.js toggles .nav-hidden). */
 header {

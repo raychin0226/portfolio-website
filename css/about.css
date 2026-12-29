@@ -9,16 +9,41 @@
   padding: 6vw 7vw;
 }
 
+/* Scroll-driven reveal: the track reserves scroll distance (one viewport's
+   worth per row) while .bio-stack stays pinned beneath the header; whichever
+   row currently has .is-active (toggled by js/main.js) is the only one visible. */
+.bio-track {
+  position: relative;
+  height: 300vh;
+}
+
+.bio-stack {
+  position: sticky;
+  top: 110px;
+  height: calc(100vh - 160px);
+  overflow: hidden;
+}
+
 .bio-row {
+  position: absolute;
+  inset: 0;
   display: flex;
   align-items: stretch;
   gap: 4vw;
-  padding: 3vw 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.bio-row.is-active {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .bio-row__lead {
   position: relative;
   flex: 1;
+  padding-top: 2vw;
 }
 
 .bio-row__lead--right {
@@ -61,6 +86,10 @@
 
 .bio-row__text {
   flex: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3vw 0;
 }
 
 .bio-row__text .body-copy {
@@ -70,14 +99,12 @@
   margin: 0;
 }
 
-.bio-row--philosophy {
-  align-items: center;
-}
-
 .bio-row__sketch {
   flex: 0 0 52%;
   width: 52%;
-  height: auto;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom left;
   display: block;
 }
 
@@ -92,6 +119,10 @@
 }
 
 .bio-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
   height: 1px;
   background-color: rgba(150, 144, 140, 0.2);
 }
@@ -261,10 +292,33 @@
 @media (max-width: 767px) {
   .about-bio-section { padding-top: 42px; padding-bottom: 54px; }
 
+  /* The pinned scroll-reveal is a desktop effect; on mobile all three rows
+     show in normal document flow, separated by a divider. */
+  .bio-track { height: auto; }
+
+  .bio-stack {
+    position: static;
+    height: auto;
+    overflow: visible;
+  }
+
   .bio-row {
+    position: static;
+    opacity: 1;
+    pointer-events: auto;
+    transition: none;
     flex-direction: column;
     padding: 24px 0;
     gap: 16px;
+    border-bottom: 1px solid rgba(150, 144, 140, 0.2);
+  }
+
+  .bio-row:last-of-type {
+    border-bottom: none;
+  }
+
+  .bio-line {
+    display: none;
   }
 
   .bio-row__lead {
@@ -272,6 +326,7 @@
     flex: none;
     width: 100%;
     min-height: 120px;
+    padding-top: 0;
   }
 
   .bio-row__headline {
@@ -292,6 +347,7 @@
   .bio-row__text {
     flex: none;
     width: 100%;
+    padding: 0;
   }
 
   .bio-row__text .body-copy {
@@ -306,6 +362,7 @@
   .bio-row__sketch {
     flex: none;
     width: 100%;
+    height: auto;
   }
 
   .bio-row--philosophy .bio-row__headline {

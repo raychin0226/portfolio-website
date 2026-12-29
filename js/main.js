@@ -172,6 +172,42 @@ if (typeof Lenis !== 'undefined' && !window.matchMedia('(prefers-reduced-motion:
   updateCurrent();
 })();
 
+// About page: pin the Who I Am / Approach / Philosophy rows and reveal one at a
+// time as the visitor scrolls through the track, instead of showing all three
+// at once. Mirrors the scroll-position + rAF-throttling approach above.
+(function initBioScrollReveal() {
+  const track = document.querySelector('[data-bio-track]');
+  const panels = Array.from(document.querySelectorAll('[data-bio-panel]'));
+  if (!track || !panels.length) return;
+
+  const setActive = (index) => {
+    panels.forEach((panel, i) => panel.classList.toggle('is-active', i === index));
+  };
+
+  let ticking = false;
+
+  const updateActive = () => {
+    const rect = track.getBoundingClientRect();
+    const distance = track.offsetHeight - window.innerHeight;
+    const progress = distance > 0 ? (-rect.top) / distance : 0;
+    const clamped = Math.min(Math.max(progress, 0), 1);
+    const index = Math.min(panels.length - 1, Math.floor(clamped * panels.length));
+    setActive(index);
+    ticking = false;
+  };
+
+  const onScroll = () => {
+    if (!ticking) {
+      requestAnimationFrame(updateActive);
+      ticking = true;
+    }
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  updateActive();
+})();
+
 // BMW original UI screenshot walkthrough; works with mouse, touch and keyboard.
 (function initBMWWalkthrough(){
   document.querySelectorAll('.bmw-walkthrough').forEach(function(gallery){

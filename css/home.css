@@ -69,7 +69,7 @@
 /* Hero */
 .hero-home {
   background-color: var(--orange1);
-  background-image: url("../images/meshbg.webp");
+  background-image: url("../images/inbox/meshbg.jpg");
   background-position: center center;
   background-size: cover;
   background-repeat: no-repeat;

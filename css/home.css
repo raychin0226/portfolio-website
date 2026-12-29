@@ -580,55 +580,10 @@
   gap: 4vw;
 }
 
-.footer-top-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 4vw;
-}
-
-.wrapper-column {
-  display: flex;
-  flex-direction: column;
-  gap: 1vw;
-}
-
-.wrapper-column.right {
-  align-items: flex-end;
-}
-
-.list-footer {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5vw;
-}
-
-.wrapper-column.right .list-footer {
-  align-items: flex-end;
-}
-
 .body-footer {
   color: var(--grey);
   font-weight: 600;
   font-size: 0.9rem;
-}
-
-.body-footer.fade {
-  opacity: 0.54;
-  font-weight: 400;
-}
-
-.footer-social-link {
-  color: var(--grey);
-  font-weight: 600;
-  font-size: 0.9rem;
-  text-decoration: none;
-}
-
-.footer-social-link:hover {
-  text-decoration: underline;
 }
 
 .footer-name-row {
@@ -727,22 +682,10 @@
     font-size: 2.5vw;
   }
 
-  .footer-top-row,
   .footer-bottom-row {
     flex-direction: column;
     gap: 2vw;
-  }
-
-  .footer-bottom-row {
     align-items: center;
-  }
-
-  .wrapper-column.right {
-    align-items: flex-start;
-  }
-
-  .wrapper-column.right .list-footer {
-    align-items: flex-start;
   }
 
   .name-footer {
@@ -830,8 +773,7 @@
   .email-cta-home { font-size: clamp(12px, 3.6vw, 16px); overflow-wrap: anywhere; }
   .footer--rich { padding-top: 50px; padding-bottom: 30px; }
   .main-wrapper-footer { gap: 32px; }
-  .footer-top-row,.footer-bottom-row { gap: 22px; }
-  .footer-bottom-row { padding-top: 18px; }
+  .footer-bottom-row { gap: 22px; padding-top: 18px; }
   .name-footer { font-size: clamp(44px, 15vw, 100px); }
   .body-footer.big { font-size: 13px; line-height: 1.45; }
 }

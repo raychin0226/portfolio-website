@@ -74,22 +74,14 @@
 /* Click/scroll teaser */
 .click-scroll-section {
   background-color: var(--bg-grey);
-  padding: 10vw 7vw;
-}
-
-.click-scroll-wrapper {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 5vw;
+  padding: 6vw 7vw;
 }
 
 .tool-logo-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1vw;
-  width: min(360px, 40%);
-  flex-shrink: 0;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2.4vw;
+  align-items: center;
 }
 
 .tool-logo {
@@ -111,18 +103,26 @@
 }
 
 .click-scroll-text {
+  grid-column: 2 / 7;
+  grid-row: 2;
+  align-self: center;
   color: var(--grey);
   font-family: Arial, sans-serif;
-  font-weight: 600;
-  font-size: 3.4vw;
-  line-height: 105%;
-  letter-spacing: -0.2vw;
+  font-weight: 700;
+  font-size: 2.3vw;
+  line-height: 1.15;
+  letter-spacing: -0.1vw;
   margin: 0;
-  flex: 1;
+  text-align: center;
 }
 
 .click-scroll-text .text-span {
-  color: var(--orange2);
+  color: #fdbb96;
+}
+
+.click-scroll-text .text-span--italic {
+  font-weight: 800;
+  font-style: italic;
 }
 
 .click-scroll-sub {
@@ -618,19 +618,17 @@
 
 /* Responsive */
 @media (max-width: 991px) {
-  .click-scroll-wrapper {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8vw;
-  }
-
   .tool-logo-grid {
-    width: min(320px, 80%);
+    grid-template-columns: repeat(5, 1fr);
+    gap: 3.5vw;
   }
 
   .click-scroll-text {
-    font-size: 8vw;
+    grid-column: 1 / -1;
+    grid-row: auto;
+    font-size: 4.5vw;
     max-width: 100%;
+    padding: 4vw 0;
   }
 
   .main-wrapper-services {
@@ -724,8 +722,9 @@
   .site-nav--home .footer-social .icon-btn { width: 36px; height: 36px; }
   .site-nav--home .footer-social .icon-btn img { width: 21px; height: 21px; }
   .site-nav--home .footer-nav .pill-btn { min-width: 90px; }
-  .click-scroll-section { padding-top: 70px; padding-bottom: 70px; }
-  .click-scroll-text { font-size: clamp(32px, 8vw, 48px); line-height: 1.13; }
+  .click-scroll-section { padding-top: 48px; padding-bottom: 48px; }
+  .tool-logo-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .click-scroll-text { grid-column: 1 / -1; grid-row: auto; font-size: clamp(24px, 7vw, 36px); line-height: 1.15; padding: 20px 0; }
   .services-section { padding-top: 64px; padding-bottom: 64px; gap: 30px; }
   .service-headline { font-size: clamp(27px, 7vw, 40px); letter-spacing: -.035em; line-height: 1.14; }
   .main-wrapper-services { gap: 16px; }

@@ -1,7 +1,7 @@
 /* Hero */
 .about-hero-section {
   background-color: var(--bg-warm);
-  background-image: url("../images/inbox/meshbg.jpg");
+  background-image: url("../images/meshbg.webp");
   background-position: center center;
   background-size: cover;
   background-repeat: no-repeat;

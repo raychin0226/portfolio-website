@@ -374,24 +374,31 @@
   padding: 8vw 7vw;
   display: flex;
   flex-direction: column;
-  gap: 6vw;
+  gap: 2.2vw;
 }
 
 .benefits-step1 {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5vw;
+  position: relative;
 }
 
-.h2-step1-1,
-.h2-step1-2 {
-  color: #faf6ef;
+.h2-step1-1 {
+  color: var(--grey);
   font-family: Arial, sans-serif;
-  font-weight: 600;
-  font-size: 6vw;
-  letter-spacing: -0.3vw;
+  font-weight: 900;
+  font-size: 7.7vw;
+  letter-spacing: -0.02em;
   line-height: 100%;
   margin: 0;
+}
+
+.h2-step1-2 {
+  color: #faf6ef;
+  font-family: 'Pacifico', cursive;
+  font-weight: 400;
+  font-size: 6.9vw;
+  letter-spacing: -0.01em;
+  line-height: 100%;
+  margin: -3.2vw 0 0 23.9vw;
 }
 
 .benefits-step2 {
@@ -400,36 +407,21 @@
   gap: 3vw;
 }
 
-.step2-headline-wrapper {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3vw;
-}
-
-.h2-benefit-1,
-.h2-benefit-2 {
-  color: #faf6ef;
-  font-family: Arial, sans-serif;
-  font-weight: 600;
-  font-size: 2vw;
-  margin: 0;
-  letter-spacing: -0.1vw;
-}
-
 .list-benefits {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 1.2vw;
+  gap: 2.36vw;
 }
 
 .item-benefits-cont {
   display: flex;
   flex-direction: column;
-  gap: 0.8vw;
-  background-color: rgba(250, 246, 239, 0.14);
+  justify-content: center;
+  aspect-ratio: 2775 / 1833;
+  background-color: var(--grey);
   border-radius: 20px;
   padding: 1.6vw;
   transition: background-color 0.3s ease;
@@ -439,16 +431,8 @@
   background-color: #faf6ef;
 }
 
-.item-benefits-cont:hover .check-icon,
 .item-benefits-cont:hover .he-bulltet {
   color: var(--orange2);
-}
-
-.check-icon {
-  color: #faf6ef;
-  font-weight: 700;
-  flex-shrink: 0;
-  transition: color 0.3s ease;
 }
 
 .he-bulltet {
@@ -459,19 +443,6 @@
   line-height: 130%;
   margin: 0;
   transition: color 0.3s ease;
-}
-
-.main-cont-button-home {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  padding: 1vw 2vw;
-  border-radius: 40px;
-  background-color: #faf6ef;
-  color: var(--grey);
-  font-weight: 600;
-  text-decoration: none;
-  width: fit-content;
 }
 
 /* Final CTA */
@@ -673,11 +644,6 @@
     font-size: 2.5vw;
   }
 
-  .h2-benefit-1,
-  .h2-benefit-2 {
-    font-size: 3.5vw;
-  }
-
   .heading-cta-home {
     font-size: 6vw;
   }
@@ -750,15 +716,13 @@
   .cont-imgs-service { width: 100%; min-width: 0; gap: 8px; }
   .mask-img-service { min-width: 0; border-radius: 12px; }
   .mask-img-service img { width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; }
-  .benefits-section { padding-top: 64px; padding-bottom: 64px; gap: 48px; }
-  .benefits-step1 { gap: 10px; }
-  .h2-step1-1,.h2-step1-2 { font-size: clamp(38px, 10vw, 60px); letter-spacing: -.045em; }
+  .benefits-section { padding-top: 64px; padding-bottom: 64px; gap: 32px; }
+  .h2-step1-1,.h2-step1-2 { font-size: clamp(32px, 9vw, 44px); letter-spacing: -.02em; }
+  .h2-step1-2 { margin: 4px 0 0 0; }
   .benefits-step2 { gap: 25px; }
-  .h2-benefit-1,.h2-benefit-2 { font-size: clamp(23px, 6vw, 32px); line-height: 1.2; }
   .list-benefits { grid-template-columns: 1fr; width: 100%; gap: 14px; }
-  .item-benefits-cont { padding: 18px; border-radius: 16px; }
+  .item-benefits-cont { aspect-ratio: auto; padding: 18px; border-radius: 16px; }
   .he-bulltet { font-size: 16px; line-height: 1.5; }
-  .main-cont-button-home { padding: 12px 18px; font-size: 15px; }
   .final-cta-section { padding-top: 68px; padding-bottom: 70px; }
   .main-cta-wrapper { gap: 17px; }
   .main-cta-wrapper--split { gap: 20px; }

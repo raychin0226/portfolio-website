@@ -289,3 +289,104 @@ if (typeof Lenis !== 'undefined' && !window.matchMedia('(prefers-reduced-motion:
     if (event.key === 'Escape') closeAll(null);
   });
 })();
+
+// Tool logo particle-disintegration hover effect: each logo tile shatters into
+// a grid of small tiles that fly outward and fade on hover, then reassemble
+// when the pointer leaves. Skipped for prefers-reduced-motion.
+(function initLogoParticles() {
+  const tiles = document.querySelectorAll('.tool-logo');
+  if (!tiles.length) return;
+
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const GRID = 8;
+  const DURATION = 500;
+
+  tiles.forEach((wrapper) => {
+    const img = wrapper.querySelector('img');
+    if (!img) return;
+
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    wrapper.appendChild(canvas);
+
+    let particles = [];
+    let progress = 0;
+    let animId = null;
+
+    function setup() {
+      const size = wrapper.clientWidth;
+      if (!size) return;
+      canvas.width = size;
+      canvas.height = size;
+
+      particles = [];
+      const cell = size / GRID;
+      const center = (GRID - 1) / 2;
+      for (let y = 0; y < GRID; y++) {
+        for (let x = 0; x < GRID; x++) {
+          const ox = x - center;
+          const oy = y - center;
+          const dist = Math.hypot(ox, oy) || 0.001;
+          particles.push({
+            sx: x * cell,
+            sy: y * cell,
+            size: cell,
+            dx: (ox / dist) * (dist * 12 + 14) + (Math.random() - 0.5) * 10,
+            dy: (oy / dist) * (dist * 12 + 14) + (Math.random() - 0.5) * 10,
+            rot: (Math.random() - 0.5) * 1.4
+          });
+        }
+      }
+      draw(progress);
+    }
+
+    function draw(p) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (p <= 0) return;
+      const alpha = 1 - p;
+      if (alpha <= 0) return;
+      particles.forEach((particle) => {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(
+          particle.sx + particle.size / 2 + particle.dx * p,
+          particle.sy + particle.size / 2 + particle.dy * p
+        );
+        ctx.rotate(particle.rot * p);
+        ctx.drawImage(
+          img,
+          particle.sx, particle.sy, particle.size, particle.size,
+          -particle.size / 2, -particle.size / 2, particle.size, particle.size
+        );
+        ctx.restore();
+      });
+    }
+
+    function animate(target) {
+      cancelAnimationFrame(animId);
+      const start = progress;
+      const startTime = performance.now();
+      if (target > 0) img.style.opacity = '0';
+      function step(now) {
+        const t = Math.min(1, (now - startTime) / DURATION);
+        progress = start + (target - start) * t;
+        draw(progress);
+        if (t < 1) {
+          animId = requestAnimationFrame(step);
+        } else if (target === 0) {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          img.style.opacity = '1';
+        }
+      }
+      animId = requestAnimationFrame(step);
+    }
+
+    if (img.complete) setup();
+    img.addEventListener('load', setup);
+    window.addEventListener('resize', setup);
+
+    wrapper.addEventListener('mouseenter', () => animate(1));
+    wrapper.addEventListener('mouseleave', () => animate(0));
+  });
+})();

@@ -117,19 +117,50 @@
 
 .click-scroll-wrapper {
   display: flex;
-  flex-direction: column;
-  gap: 2vw;
+  flex-direction: row;
+  align-items: center;
+  gap: 5vw;
+}
+
+.tool-logo-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1vw;
+  width: min(360px, 40%);
+  flex-shrink: 0;
+}
+
+.tool-logo {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  width: 100%;
+}
+
+.tool-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  transition: opacity 0.2s ease;
+}
+
+.tool-logo canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
 .click-scroll-text {
   color: var(--grey);
   font-family: Arial, sans-serif;
   font-weight: 600;
-  font-size: 5vw;
+  font-size: 3.4vw;
   line-height: 105%;
   letter-spacing: -0.2vw;
   margin: 0;
-  max-width: 80%;
+  flex: 1;
 }
 
 .click-scroll-text .text-span {
@@ -647,6 +678,16 @@
 
   .heading-home.right {
     font-size: 3.5vw;
+  }
+
+  .click-scroll-wrapper {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8vw;
+  }
+
+  .tool-logo-grid {
+    width: min(320px, 80%);
   }
 
   .click-scroll-text {

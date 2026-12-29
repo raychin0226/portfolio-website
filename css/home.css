@@ -470,12 +470,23 @@
   background-color: rgba(250, 246, 239, 0.14);
   border-radius: 20px;
   padding: 1.6vw;
+  transition: background-color 0.3s ease;
+}
+
+.item-benefits-cont:hover {
+  background-color: #faf6ef;
+}
+
+.item-benefits-cont:hover .check-icon,
+.item-benefits-cont:hover .he-bulltet {
+  color: var(--orange2);
 }
 
 .check-icon {
   color: #faf6ef;
   font-weight: 700;
   flex-shrink: 0;
+  transition: color 0.3s ease;
 }
 
 .he-bulltet {
@@ -485,6 +496,7 @@
   font-size: 1.1vw;
   line-height: 130%;
   margin: 0;
+  transition: color 0.3s ease;
 }
 
 .main-cont-button-home {

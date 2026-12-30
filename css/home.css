@@ -602,19 +602,10 @@
 }
 
 .name-footer {
-  color: var(--orange1);
-  font-family: Arial, sans-serif;
-  font-weight: 600;
-  font-size: 12vw;
-  letter-spacing: -0.4vw;
-  line-height: 90%;
-  margin: 0;
-  text-align: center;
-  white-space: nowrap;
-}
-
-.name-footer .logo-dot {
-  color: #fff;
+  width: 65vw;
+  height: auto;
+  display: block;
+  margin: 0 auto;
 }
 
 .footer-bottom-row {
@@ -776,7 +767,7 @@
   .footer--rich { padding-top: 50px; padding-bottom: 30px; }
   .main-wrapper-footer { gap: 32px; }
   .footer-bottom-row { gap: 22px; padding-top: 18px; }
-  .name-footer { font-size: clamp(44px, 15vw, 100px); }
+  .name-footer { width: clamp(250px, 80vw, 580px); }
   .body-footer.big { font-size: 13px; line-height: 1.45; }
 }
 @media (max-width: 385px) {

@@ -355,6 +355,7 @@
   .bio-row__text .body-copy {
     font-size: 15px;
     line-height: 1.7;
+    text-align: center;
   }
 
   .bio-row--philosophy {

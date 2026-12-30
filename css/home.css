@@ -681,6 +681,7 @@
     flex-direction: column;
     gap: 2vw;
     align-items: center;
+    text-align: center;
   }
 
   .name-footer {
@@ -736,6 +737,7 @@
   .tool-logo-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; }
   .click-scroll-text { grid-column: 1 / -1; grid-row: auto; font-size: clamp(24px, 7vw, 36px); line-height: 1.15; padding: 20px 0; }
   .services-section { padding-top: 64px; padding-bottom: 64px; gap: 30px; }
+  .service-headline-wrapper { text-align: center; align-items: center; }
   .service-headline { font-size: clamp(27px, 7vw, 40px); letter-spacing: -.035em; line-height: 1.14; }
   .main-wrapper-services { gap: 16px; }
   .service-wrapper { padding: 22px 18px; gap: 22px; border-radius: 18px; }
@@ -746,6 +748,7 @@
   .mask-img-service { min-width: 0; border-radius: 12px; }
   .mask-img-service img { width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; }
   .benefits-section { padding-top: 64px; padding-bottom: 64px; gap: 32px; }
+  .benefits-step1 { text-align: center; }
   .h2-step1-1,.h2-step1-2 { font-size: clamp(32px, 9vw, 44px); letter-spacing: -.02em; }
   .h2-step1-2 { margin: 4px 0 0 0; }
   .benefits-step2 { gap: 25px; }
@@ -753,16 +756,16 @@
   .item-benefits-cont { aspect-ratio: auto; padding: 18px; border-radius: 16px; }
   .he-bulltet { font-size: 16px; line-height: 1.5; }
   .final-cta-section { padding-top: 68px; padding-bottom: 70px; }
-  .main-cta-wrapper { gap: 17px; }
+  .main-cta-wrapper { gap: 17px; align-items: center; text-align: center; }
   .main-cta-wrapper--split { gap: 20px; }
   .heading-cta-home { font-size: clamp(33px, 8.5vw, 50px); line-height: 1.08; }
   .cta-line .heading-cta-home.main { font-size: clamp(32px, 9vw, 44px); line-height: 1.1; }
   .cta-line .heading-cta-home.accent { font-size: clamp(40px, 13vw, 64px); }
-  .cta-line { flex-direction: column; align-items: flex-start; gap: 16px; }
-  .cta-button-home { padding: 20px; width: min(100%, 360px); border-radius: 18px; }
+  .cta-line { flex-direction: column; align-items: center; gap: 16px; }
+  .cta-button-home { padding: 20px; width: min(100%, 360px); border-radius: 18px; text-align: center; }
   .cta-button-home .heading-cta-home { font-size: 26px; }
   .email-cta-home { font-size: clamp(12px, 3.6vw, 16px); overflow-wrap: anywhere; }
-  .cta-button-secondary { padding: 20px; width: min(100%, 360px); border-radius: 18px; }
+  .cta-button-secondary { padding: 20px; width: min(100%, 360px); border-radius: 18px; justify-content: center; }
   .cta-button-secondary .heading-cta-home { font-size: 26px; }
   .footer--rich { padding-top: 50px; padding-bottom: 30px; }
   .main-wrapper-footer { gap: 32px; }

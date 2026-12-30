@@ -200,24 +200,8 @@ header.nav-hidden {
 }
 
 .loader-name {
-  font-family: Arial, sans-serif;
-  font-weight: 600;
-  font-size: 1.4rem;
-  color: #ffbc95;
-}
-
-.loader-name .logo-dot {
-  color: #faf6ef;
-}
-
-.logo-dot {
-  display: inline-block;
-  width: 0.2em;
-  height: 0.2em;
-  margin: 0 0.12em;
-  border-radius: 50%;
-  background-color: currentColor;
-  vertical-align: middle;
+  height: 32px;
+  width: auto;
 }
 
 /* Fixed vignette + grain overlay — sits above all page content, glows at the

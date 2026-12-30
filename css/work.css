@@ -15,15 +15,14 @@
 }
 
 .work-sidebar-logo {
-  font-family: Arial, sans-serif;
-  font-size: 20px;
-  font-weight: bold;
-  color: #1a1a1a;
+  display: inline-block;
   text-decoration: none;
 }
 
-.logo-dot {
-  color: #e30613;
+.work-sidebar-logo img {
+  height: 22px;
+  width: auto;
+  filter: brightness(0);
 }
 
 .work-sidebar-nav {
@@ -732,7 +731,7 @@ body.is-menu-open .work-menu-toggle span:nth-child(3) { transform: translateY(-7
    behind the hamburger toggle, leaving just the logo + toggle visible. */
 @media (max-width: 767px) {
   .work-sidebar { position: relative; width: 100%; height: auto; max-height: none; flex-flow: row wrap; align-items: center; justify-content: space-between; padding: 15px 16px; gap: 12px; overflow: visible; }
-  .work-sidebar-logo { font-size: 18px; white-space: nowrap; }
+  .work-sidebar-logo img { height: 20px; }
   .work-menu-toggle { display: flex; }
 
   .work-sidebar-nav {

@@ -358,3 +358,54 @@ if (typeof Lenis !== 'undefined' && !window.matchMedia('(prefers-reduced-motion:
     if (event.key === 'Escape') closeAll(null);
   });
 })();
+
+// Home page services: on hover-capable devices, each of the 3 cards starts
+// title-only, and hovering one fills the OTHER two with that card's info
+// (one real, one still blank — more info slots land later). On touch/mobile,
+// each card just shows its own first info slot permanently.
+(function initServiceHoverSwap() {
+  const list = document.querySelector('[data-service-list]');
+  if (!list) return;
+
+  const items = Array.from(list.querySelectorAll('[data-service-item]'));
+  if (!items.length) return;
+
+  const infoEls = items.map((item) => item.querySelector('[data-service-info]'));
+  const slots = items.map((item, i) => [0, 1].map((slot) => {
+    const template = item.querySelector(`[data-service-slot="${i}-${slot}"]`);
+    return template ? template.innerHTML.trim() : '';
+  }));
+
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  if (!canHover) {
+    infoEls.forEach((el, i) => { if (el) el.innerHTML = slots[i][0]; });
+    return;
+  }
+
+  const collapseAll = () => {
+    infoEls.forEach((el) => { if (el) el.innerHTML = ''; });
+  };
+
+  let activeIndex = null;
+
+  const activate = (index) => {
+    if (index === activeIndex) return;
+    activeIndex = index;
+    collapseAll();
+    const others = items.map((_, i) => i).filter((i) => i !== index);
+    if (infoEls[others[0]]) infoEls[others[0]].innerHTML = slots[index][0];
+    if (infoEls[others[1]]) infoEls[others[1]].innerHTML = slots[index][1];
+  };
+
+  list.addEventListener('mouseover', (event) => {
+    const item = event.target.closest('[data-service-item]');
+    if (!item || !list.contains(item)) return;
+    activate(items.indexOf(item));
+  });
+
+  list.addEventListener('mouseleave', () => {
+    activeIndex = null;
+    collapseAll();
+  });
+})();

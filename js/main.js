@@ -360,9 +360,11 @@ if (typeof Lenis !== 'undefined' && !window.matchMedia('(prefers-reduced-motion:
 })();
 
 // Home page services: on hover-capable devices, each of the 3 cards starts
-// title-only, and hovering one fills the OTHER two with that card's info
-// (one real, one still blank — more info slots land later). On touch/mobile,
-// each card just shows its own first info slot permanently.
+// title-only (centered), and hovering one crossfades the OTHER two from their
+// own title into that card's info (one real, one still blank — more info
+// slots land later); the hovered card's title stays centered, not pinned to
+// the top. On touch/mobile, each card just shows its own first info slot
+// permanently, stacked under its title.
 (function initServiceHoverSwap() {
   const list = document.querySelector('[data-service-list]');
   if (!list) return;
@@ -383,8 +385,25 @@ if (typeof Lenis !== 'undefined' && !window.matchMedia('(prefers-reduced-motion:
     return;
   }
 
-  const collapseAll = () => {
-    infoEls.forEach((el) => { if (el) el.innerHTML = ''; });
+  const FADE_MS = 220;
+  const cardState = items.map(() => ({ showingInfo: false, html: '', timer: null }));
+
+  const setCard = (index, showingInfo, html) => {
+    const state = cardState[index];
+    if (state.showingInfo === showingInfo && state.html === html) return;
+
+    const item = items[index];
+    if (state.timer) clearTimeout(state.timer);
+
+    item.classList.add('is-transitioning');
+    state.timer = setTimeout(() => {
+      if (infoEls[index]) infoEls[index].innerHTML = html;
+      item.classList.toggle('is-showing-info', showingInfo);
+      item.classList.remove('is-transitioning');
+      state.showingInfo = showingInfo;
+      state.html = html;
+      state.timer = null;
+    }, FADE_MS);
   };
 
   let activeIndex = null;
@@ -392,10 +411,15 @@ if (typeof Lenis !== 'undefined' && !window.matchMedia('(prefers-reduced-motion:
   const activate = (index) => {
     if (index === activeIndex) return;
     activeIndex = index;
-    collapseAll();
     const others = items.map((_, i) => i).filter((i) => i !== index);
-    if (infoEls[others[0]]) infoEls[others[0]].innerHTML = slots[index][0];
-    if (infoEls[others[1]]) infoEls[others[1]].innerHTML = slots[index][1];
+    setCard(index, false, '');
+    setCard(others[0], true, slots[index][0]);
+    setCard(others[1], true, slots[index][1]);
+  };
+
+  const collapseAll = () => {
+    activeIndex = null;
+    items.forEach((_, i) => setCard(i, false, ''));
   };
 
   list.addEventListener('mouseover', (event) => {
@@ -404,8 +428,5 @@ if (typeof Lenis !== 'undefined' && !window.matchMedia('(prefers-reduced-motion:
     activate(items.indexOf(item));
   });
 
-  list.addEventListener('mouseleave', () => {
-    activeIndex = null;
-    collapseAll();
-  });
+  list.addEventListener('mouseleave', collapseAll);
 })();

@@ -184,7 +184,6 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1.2vw;
   background-color: var(--bg-grey);
   border-radius: 24px;
   padding: 2.4vw 2vw;
@@ -205,20 +204,42 @@
 }
 
 .cont-text-service {
-  display: flex;
-  flex-direction: column;
-  gap: 1vw;
+  position: relative;
   width: 100%;
+  height: 11vw;
 }
 
 .cont-title-service {
+  position: absolute;
+  inset: 0;
   display: flex;
   align-items: center;
   gap: 12px;
+  opacity: 1;
+  transition: opacity 0.25s ease;
 }
 
-.service-info:empty {
-  display: none;
+.service-info {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.service-wrapper.is-showing-info .cont-title-service {
+  opacity: 0;
+}
+
+.service-wrapper.is-showing-info .service-info {
+  opacity: 1;
+}
+
+.service-wrapper.is-transitioning .cont-title-service,
+.service-wrapper.is-transitioning .service-info {
+  opacity: 0;
 }
 
 .dot-project {
@@ -633,6 +654,19 @@
   .service-wrapper {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .cont-text-service {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1vw;
+  }
+
+  .cont-title-service,
+  .service-info {
+    position: static;
+    opacity: 1;
   }
 
   .service-h2 {

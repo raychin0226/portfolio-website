@@ -361,10 +361,10 @@ if (typeof Lenis !== 'undefined' && !window.matchMedia('(prefers-reduced-motion:
 
 // Home page services: on hover-capable devices, each of the 3 cards starts
 // title-only (centered), and hovering one crossfades the OTHER two from their
-// own title into that card's info (one real, one still blank — more info
-// slots land later); the hovered card's title stays centered, not pinned to
-// the top. On touch/mobile, each card just shows its own first info slot
-// permanently, stacked under its title.
+// own title into that card's info; the hovered card's title stays centered,
+// not pinned to the top. On touch/mobile, each card shows both of its own
+// info slots stacked under its title, since there's no hover to reveal the
+// second one.
 (function initServiceHoverSwap() {
   const list = document.querySelector('[data-service-list]');
   if (!list) return;
@@ -381,7 +381,7 @@ if (typeof Lenis !== 'undefined' && !window.matchMedia('(prefers-reduced-motion:
   const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   if (!canHover) {
-    infoEls.forEach((el, i) => { if (el) el.innerHTML = slots[i][0]; });
+    infoEls.forEach((el, i) => { if (el) el.innerHTML = slots[i][0] + slots[i][1]; });
     return;
   }
 

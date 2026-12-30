@@ -206,7 +206,7 @@
 .cont-text-service {
   position: relative;
   width: 100%;
-  height: 11vw;
+  height: 235px;
 }
 
 .cont-title-service {
@@ -580,7 +580,7 @@
 
 /* Footer */
 .footer--rich {
-  background-color: var(--bg-warm);
+  background-color: #000;
   padding: 6vw 7vw 3vw;
 }
 
@@ -591,7 +591,7 @@
 }
 
 .body-footer {
-  color: var(--grey);
+  color: var(--bg-warm);
   font-weight: 600;
   font-size: 0.9rem;
 }
@@ -611,7 +611,7 @@
 .footer-bottom-row {
   display: flex;
   justify-content: center;
-  border-top: 1px solid rgba(150, 144, 140, 0.2);
+  border-top: 1px solid rgba(250, 246, 239, 0.15);
   padding-top: 1.5vw;
 }
 
